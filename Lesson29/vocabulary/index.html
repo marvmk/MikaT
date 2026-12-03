@@ -161,7 +161,7 @@
             const list = currentMode === 'verb' ? verbList : nounList;
             const textToSpeak = list[currentIndex].particle ? list[currentIndex].particle + list[currentIndex].answer : list[currentIndex].answer;
             const ut = new SpeechSynthesisUtterance(textToSpeak);
-            ut.lang = 'ja-JP'; ut.rate = 0.85; window.speechSynthesis.speak(ut);
+            ut.lang = 'ja-JP'; ut.rate = 0.85; window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
         }
 
         function nextQuestion() {

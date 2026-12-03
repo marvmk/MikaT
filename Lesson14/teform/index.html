@@ -341,7 +341,7 @@
             const jaVoice = voices.find(v => v.lang.startsWith('ja'));
             if (jaVoice) ut.voice = jaVoice;
 
-            window.speechSynthesis.speak(ut);
+            window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
         }
 
         function nextQuestion() {

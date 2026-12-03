@@ -143,7 +143,7 @@
             if (event) event.stopPropagation();
             const list = currentMode === 'verb' ? verbList : nounList;
             const ut = new SpeechSynthesisUtterance(list[currentIndex].answer);
-            ut.lang = 'ja-JP'; ut.rate = 0.85; window.speechSynthesis.speak(ut);
+            ut.lang = 'ja-JP'; ut.rate = 0.85; window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
         }
         function nextQuestion() {
             const list = currentMode === 'verb' ? verbList : nounList;

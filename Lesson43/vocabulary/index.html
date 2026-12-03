@@ -130,7 +130,7 @@
 
         function speakJapanese() {
             const ut = new SpeechSynthesisUtterance(filteredList[currentIndex].kana);
-            ut.lang = 'ja-JP'; ut.rate = 0.9; window.speechSynthesis.speak(ut);
+            ut.lang = 'ja-JP'; ut.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
         }
 
         function nextQuestion() {

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L3: Places & Shopping Trainer</title>
+    <title>L2: Kore / Sore / Are Trainer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .card-container { perspective: 1000px; }
@@ -40,21 +40,21 @@
 <body class="bg-slate-50 min-h-screen font-sans flex flex-col text-slate-800">
 
     <header class="bg-emerald-800 text-white p-4 shadow-lg text-center">
-        <h1 class="text-xl font-bold">L3 Sentence Trainer 🔊</h1>
-        <p class="text-xs opacity-80 uppercase tracking-widest">Places • Directions • Prices</p>
+        <h1 class="text-xl font-bold">L2 Sentence Trainer 🔊</h1>
+        <p class="text-xs opacity-80 uppercase tracking-widest">Kore • Kono • Dare no • Greetings</p>
     </header>
 
     <main class="flex-grow flex flex-col items-center p-6 max-w-2xl mx-auto w-full">
         <!-- Mode Selector -->
         <div class="flex space-x-1 mb-6 bg-slate-200 p-1 rounded-xl w-full overflow-x-auto shadow-inner">
             <button id="mode-place" class="flex-1 whitespace-nowrap px-3 py-3 rounded-lg font-bold transition bg-white shadow text-emerald-800 text-[10px]" onclick="switchMode('place')">
-                HERE / THERE
+                これ / それ / あれ
             </button>
             <button id="mode-where" class="flex-1 whitespace-nowrap px-3 py-3 rounded-lg font-bold transition text-slate-600 text-[10px]" onclick="switchMode('where')">
-                WHERE IS N?
+                この / だれの
             </button>
             <button id="mode-shop" class="flex-1 whitespace-nowrap px-3 py-3 rounded-lg font-bold transition text-slate-600 text-[10px]" onclick="switchMode('shop')">
-                SHOPPING
+                かいわ (Talk)
             </button>
         </div>
 
@@ -113,107 +113,155 @@
 
     <script>
         const placeQuestions = [
-            { 
-                icon: "📍🏢", 
-                prompt: "This is a department store.", 
-                answer: "ここは デパートです。", 
-                romaji: "Koko wa depāto desu.", 
-                en: "This place is a department store.", 
-                it: "Qui è un grande magazzino." 
+            {
+                icon: "📖👇",
+                prompt: "This is a dictionary.",
+                answer: "これは じしょです。",
+                romaji: "Kore wa jisho desu.",
+                en: "This is a dictionary.",
+                it: "Questo è un dizionario."
             },
-            { 
-                icon: "🚻👈", 
-                prompt: "The restroom is here.", 
-                answer: "おてあらいは ここです。", 
-                romaji: "Otearai wa koko desu.", 
-                en: "The restroom is here.", 
-                it: "Il bagno è qui." 
+            {
+                icon: "☂️👉",
+                prompt: "That (over there) is an umbrella.",
+                answer: "あれは かさです。",
+                romaji: "Are wa kasa desu.",
+                en: "That (over there) is an umbrella.",
+                it: "Quello (laggiù) è un ombrello."
             },
-            { 
-                icon: "🤝🤵", 
-                prompt: "Polite: Where is the office? - It is over there.", 
-                answer: "A：じむしょは どちらですか。 B：あちらです。", 
-                romaji: "A: Jimusho wa dochira desu ka. B: Achira desu.", 
-                en: "A: Where is the office? B: It's over there.", 
-                it: "A: Dov'è l'ufficio? B: È laggiù." 
+            {
+                icon: "🪪❓",
+                prompt: "A: What is that (near you)? B: This is a business card.",
+                answer: "A：それは なんですか。 B：これは めいしです。",
+                romaji: "A: Sore wa nan desu ka. B: Kore wa meishi desu.",
+                en: "A: What is that? B: This is a business card.",
+                it: "A: Che cos'è quello? B: Questo è un biglietto da visita."
             },
-            { 
-                icon: "🌍🇮🇹", 
-                prompt: "A: Where are you from? B: Italy.", 
-                answer: "A：おくに（ごくに）は どちらですか。 B：イタリアです。", 
-                romaji: "A: Okuni wa dochira desu ka. B: Itaria desu.", 
-                en: "A: Where are you from? B: Italy.", 
-                it: "A: Da dove viene? B: Dall'Italia." 
+            {
+                icon: "🖊️✅",
+                prompt: "A: Is this a ballpoint pen? B: Yes, it is.",
+                answer: "A：これは ボールペンですか。 B：はい、そうです。",
+                romaji: "A: Kore wa bōrupen desu ka. B: Hai, sō desu.",
+                en: "A: Is this a ballpoint pen? B: Yes, it is.",
+                it: "A: Questa è una penna a sfera? B: Sì, esatto."
+            },
+            {
+                icon: "📰❌",
+                prompt: "A: Is that a magazine? B: No, it isn't. It's a newspaper.",
+                answer: "A：それは ざっしですか。 B：いいえ、ちがいます。しんぶんです。",
+                romaji: "A: Sore wa zasshi desu ka. B: Iie, chigaimasu. Shinbun desu.",
+                en: "A: Is that a magazine? B: No, it isn't. It's a newspaper.",
+                it: "A: Quella è una rivista? B: No. È un giornale."
+            },
+            {
+                icon: "🖊️✏️❓",
+                prompt: "A: Is this a ballpoint pen or a mechanical pencil? B: A mechanical pencil.",
+                answer: "A：これは ボールペンですか、シャープペンシルですか。 B：シャープペンシルです。",
+                romaji: "A: Kore wa bōrupen desu ka, shāpupenshiru desu ka. B: Shāpupenshiru desu.",
+                en: "A: Is this a ballpoint pen or a mechanical pencil? B: It's a mechanical pencil.",
+                it: "A: È una penna a sfera o un portamine? B: È un portamine."
             }
         ];
 
         const whereQuestions = [
-            { 
-                icon: "👨‍💼❓", 
-                prompt: "Where is Mr. Miller?", 
-                answer: "ミラーさんは どこですか。", 
-                romaji: "Mirā-san wa doko desu ka.", 
-                en: "Where is Mr. Miller?", 
-                it: "Dov'è il signor Miller?" 
+            {
+                icon: "📕🙋",
+                prompt: "This book is mine.",
+                answer: "この ほんは わたしのです。",
+                romaji: "Kono hon wa watashi no desu.",
+                en: "This book is mine.",
+                it: "Questo libro è mio."
             },
-            { 
-                icon: "👨‍💼🏢", 
-                prompt: "Mr. Miller is in the meeting room.", 
-                answer: "ミラーさんは かいぎしつです。", 
-                romaji: "Mirā-san wa kaigishitsu desu.", 
-                en: "Mr. Miller is in the meeting room.", 
-                it: "Il signor Miller è nella sala riunioni." 
+            {
+                icon: "👜❓",
+                prompt: "A: Whose bag is this? B: It's Mr. Sato's.",
+                answer: "A：これは だれの かばんですか。 B：さとうさんのです。",
+                romaji: "A: Kore wa dare no kaban desu ka. B: Satō-san no desu.",
+                en: "A: Whose bag is this? B: It's Mr. Sato's.",
+                it: "A: Di chi è questa borsa? B: È del signor Sato."
             },
-            { 
-                icon: "🏫📈", 
-                prompt: "Where is the university?", 
-                answer: "だいがくは どこですか。", 
-                romaji: "Daigaku wa doko desu ka.", 
-                en: "Where is the university?", 
-                it: "Dov'è l'università?" 
+            {
+                icon: "☂️👉❓",
+                prompt: "Whose umbrella is that (over there)?",
+                answer: "あれは だれの かさですか。",
+                romaji: "Are wa dare no kasa desu ka.",
+                en: "Whose umbrella is that (over there)?",
+                it: "Di chi è quell'ombrello (laggiù)?"
             },
-            { 
-                icon: "🏢🔝", 
-                prompt: "A: What floor is the computer section? B: 3rd floor.", 
-                answer: "A：コンピューターは なんがいですか。 B：3がいです。", 
-                romaji: "A: Konpyūtā wa nangai desu ka. B: Sangai desu.", 
-                en: "A: What floor are the computers? B: 3rd floor.", 
-                it: "A: A che piano sono i computer? B: Al terzo piano." 
+            {
+                icon: "📖🚗",
+                prompt: "A: What magazine is this? B: It's a car magazine.",
+                answer: "A：これは なんの ざっしですか。 B：くるまの ざっしです。",
+                romaji: "A: Kore wa nan no zasshi desu ka. B: Kuruma no zasshi desu.",
+                en: "A: What kind of magazine is this? B: It's a car magazine.",
+                it: "A: Che rivista è questa? B: È una rivista di automobili."
+            },
+            {
+                icon: "💿🇯🇵",
+                prompt: "This is a CD of Japanese (language).",
+                answer: "これは にほんごの CDです。",
+                romaji: "Kore wa nihongo no shīdī desu.",
+                en: "This is a Japanese-language CD.",
+                it: "Questo è un CD di giapponese."
+            },
+            {
+                icon: "👜🙅",
+                prompt: "A: Is that bag yours? B: No, it's not mine.",
+                answer: "A：その かばんは あなたのですか。 B：いいえ、わたしのじゃ ありません。",
+                romaji: "A: Sono kaban wa anata no desu ka. B: Iie, watashi no ja arimasen.",
+                en: "A: Is that bag yours? B: No, it isn't mine.",
+                it: "A: Quella borsa è tua? B: No, non è mia."
             }
         ];
 
         const shopQuestions = [
-            { 
-                icon: "🍷🏷️❓", 
-                prompt: "How much is this wine?", 
-                answer: "このワインは いくらですか。", 
-                romaji: "Kono wain wa ikura desu ka.", 
-                en: "How much is this wine?", 
-                it: "Quanto costa questo vino?" 
+            {
+                icon: "🚪🙇",
+                prompt: "Nice to meet you. I'm Santos (your new neighbor).",
+                answer: "はじめまして。サントスです。",
+                romaji: "Hajimemashite. Santosu desu.",
+                en: "Nice to meet you. I'm Santos.",
+                it: "Piacere. Sono Santos."
             },
-            { 
-                icon: "⌚️🇯🇵", 
-                prompt: "This is a Japanese watch.", 
-                answer: "これは にほんの とけいです。", 
-                romaji: "Kore wa Nihon no tokei desu.", 
-                en: "This is a watch from Japan.", 
-                it: "Questo è un orologio giapponese." 
+            {
+                icon: "🎁🙏",
+                prompt: "This is just a small gift (for you).",
+                answer: "これ、ほんの きもちです。",
+                romaji: "Kore, hon no kimochi desu.",
+                en: "This is just a little something for you.",
+                it: "Questo è un piccolo pensiero per Lei."
             },
-            { 
-                icon: "🛍️✅", 
-                prompt: "I'll take this, please.", 
-                answer: "これを ください。", 
-                romaji: "Kore o kudasai.", 
-                en: "I'll take this, please.", 
-                it: "Prendo questo, per favore." 
+            {
+                icon: "😊❓",
+                prompt: "Oh, thank you. What is it?",
+                answer: "あ、どうも……。なんですか。",
+                romaji: "A, dōmo... Nan desu ka.",
+                en: "Oh, thank you... What is it?",
+                it: "Oh, grazie... Che cos'è?"
             },
-            { 
-                icon: "💴2,800", 
-                prompt: "It is 2,800 yen.", 
-                answer: "2,800えんです。（にせん はっぴゃくえん）", 
-                romaji: "Nisen happyaku-en desu.", 
-                en: "It is 2,800 yen.", 
-                it: "Costa duemilaottocento yen." 
+            {
+                icon: "☕️🤲",
+                prompt: "It's coffee. Here you are.",
+                answer: "コーヒーです。どうぞ。",
+                romaji: "Kōhī desu. Dōzo.",
+                en: "It's coffee. Here you are.",
+                it: "È caffè. Prego."
+            },
+            {
+                icon: "🙇‍♂️🤝",
+                prompt: "I look forward to your kind help from now on.",
+                answer: "これから おせわに なります。",
+                romaji: "Korekara osewa ni narimasu.",
+                en: "Thank you in advance for your help (as my new neighbor).",
+                it: "Da ora in poi conto sul Suo aiuto."
+            },
+            {
+                icon: "🤝😊",
+                prompt: "Likewise, nice to meet you (I hope we get along).",
+                answer: "こちらこそ よろしく。",
+                romaji: "Kochira koso yoroshiku.",
+                en: "Likewise, nice to meet you.",
+                it: "Piacere mio."
             }
         ];
 
@@ -240,9 +288,9 @@
         function updateView() {
             let questions;
             let label;
-            if (currentMode === 'place') { questions = placeQuestions; label = "ここ / そこ / あそこ (Place)"; }
-            else if (currentMode === 'where') { questions = whereQuestions; label = "N は 場所 です (Location)"; }
-            else { questions = shopQuestions; label = "いくら / N1 の N2 (Prices)"; }
+            if (currentMode === 'place') { questions = placeQuestions; label = "これ / それ / あれ (This / That)"; }
+            else if (currentMode === 'where') { questions = whereQuestions; label = "この N / だれの N (Whose)"; }
+            else { questions = shopQuestions; label = "あいさつ (Greetings)"; }
 
             const q = questions[currentIndex];
             const promptContent = document.getElementById('prompt-content');
@@ -283,7 +331,7 @@
             const ut = new SpeechSynthesisUtterance(speechText);
             ut.lang = 'ja-JP';
             ut.rate = 0.85;
-            window.speechSynthesis.speak(ut);
+            window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
         }
 
         function nextQuestion() {

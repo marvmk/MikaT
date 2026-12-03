@@ -191,7 +191,7 @@
             const ut = new SpeechSynthesisUtterance(word);
             ut.lang = 'ja-JP';
             ut.rate = 0.85;
-            window.speechSynthesis.speak(ut);
+            window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
         }
 
         function nextQuestion() {
