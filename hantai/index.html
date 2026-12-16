@@ -244,8 +244,8 @@ const cards=[
  {L:['ふるい','i',car(true)], R:['あたらしい','i',car(false)]},
  {L:['ながい','i',pencil(15,185)], R:['みじかい','i',pencil(62,138)], tag:'だい16か'},
  {L:['いい','i',test(true)], R:['わるい','i',test(false)]},
- {L:['あツイ','i',weather(true)], R:['さむい','i',weather(false)]},
- {L:['あツイ','i',drink(true)], R:['つめたい','i',drink(false)]},
+ {L:['あつい','i',weather(true)], R:['さむい','i',weather(false)]},
+ {L:['あつい','i',drink(true)], R:['つめたい','i',drink(false)]},
  {L:['むずかしい','i',board(true)], R:['やさしい','i',board(false)]},
  {L:['たかい','i',shirt('¥9,800')], R:['やすい','i',shirt('¥500')]},
  {L:['たかい','i',mountain(true)], R:['ひくい','i',mountain(false)]},
@@ -257,7 +257,7 @@ const cards=[
 let order=cards.map((_,k)=>k), i=0;
 const $=id=>document.getElementById(id);
 const cardEl=$('card'), L=$('L'), R=$('R');
-const ROMAJI={'おおきい':'ookii','ちいさい':'chiisai','ふるい':'furui','あたらしい':'atarashii','ながい':'nagai','みじかい':'mijikai','いい':'ii','わるい':'warui','あツイ':'atsui','さむい':'samui','つめたい':'tsumetai','むずかしい':'muzukashii','やさしい':'yasashii','たかい':'takai','やすい':'yasui','ひくい':'hikui','しろい':'shiroi','くろい':'kuroi','にぎやか':'nigiyaka','しずか':'shizuka','いそがしい':'isogashii','ひま':'hima'};
+const ROMAJI={'おおきい':'ookii','ちいさい':'chiisai','ふるい':'furui','あたらしい':'atarashii','ながい':'nagai','みじかい':'mijikai','いい':'ii','わるい':'warui','あつい':'atsui','さむい':'samui','つめたい':'tsumetai','むずかしい':'muzukashii','やさしい':'yasashii','たかい':'takai','やすい':'yasui','ひくい':'hikui','しろい':'shiroi','くろい':'kuroi','にぎやか':'nigiyaka','しずか':'shizuka','いそがしい':'isogashii','ひま':'hima'};
 function wordHTML([w,t]){return `<span class="jp"><span class="chip ${t}">${t==='i'?'い':'な'}</span>${w}</span><span class="ro">${ROMAJI[w]||''}</span>`}
 function pastForms(w,t){if(t==='na')return[[w+'だった',ROMAJI[w]+' datta'],[w+'でした',ROMAJI[w]+' deshita']];
  if(w==='いい')return[['よかった','yokatta'],['よかったです','yokatta desu']];
