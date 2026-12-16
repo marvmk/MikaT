@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気もちのことば</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17151f);--ink:light-dark(#1d1a2b,#f4f1fa);--soft:light-dark(#f1eef6,#262331);--mute:light-dark(#5b566d,#b8b2c8);--k:#1d1a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+ruby{ruby-align:center}rt{font-size:.5em;font-weight:500}
+.nofuri rt{display:none}.noen .en,.noroma .ro{display:none}
+.ro{display:block;font-weight:500}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.back-portal{width:100%;color:inherit;font-size:15px;font-weight:700;text-decoration:none}
+header .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:14px}
+h1{font-size:28px;font-weight:900;line-height:1.2;margin:0 auto 0 0}
+.seg{display:flex;background:var(--soft);border-radius:24px;padding:4px}
+.seg button{padding:0 16px;border-radius:20px;font-weight:700;font-size:15px;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;width:100%}
+.opts button{font-size:15px;display:flex;align-items:center;gap:8px;padding:0}
+.opts button::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 10px,#fff 7px,transparent 7.5px) #948da8}
+.opts [aria-pressed=true]::before{background:radial-gradient(circle at 24px 10px,#fff 7px,transparent 7.5px) #1f7a5c}
+@media(max-width:480px){.seg{width:100%}.seg button{flex:1;padding:0 4px}}
+</style>
+<header><div class="in">
+<a href="../shokyu1.html" class="back-portal">‹ ポータル</a>
+<h1><ruby>気<rt>き</rt></ruby>もちのことば</h1>
+<div class="seg" id="modes">
+<button id="m-learn" data-m="learn" aria-pressed="true">おぼえる</button>
+<button id="m-face" data-m="face" aria-pressed="false">えのクイズ</button>
+<button id="m-scene" data-m="scene" aria-pressed="false">ばめんクイズ</button></div>
+<div class="opts">
+<button id="o-furi" data-o="furi" aria-pressed="true">ふりがな</button>
+<button id="o-roma" data-o="roma" aria-pressed="true">ローマじ</button>
+<button id="o-en" data-o="en" aria-pressed="true">English</button>
+<button id="o-hide" data-o="hide" aria-pressed="false">ことばをかくす</button>
+<button id="o-step" data-o="step" aria-pressed="true"><span>ステップアップの10<ruby>語<rt>ご</rt></ruby>も<ruby>入<rt>い</rt></ruby>れる</span></button>
+</div></div></header>
+
+<style>
+#stage{background:var(--c,#ffd24a);color:var(--k);transition:background .25s}
+#stage .in{padding-block:24px 28px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,56px);align-items:center}
+.pic{position:relative;max-width:440px;width:100%;margin:auto}
+.ono{position:absolute;top:2%;left:-2%;font-weight:900;font-size:clamp(22px,4vw,38px);line-height:1.1;transform:rotate(-9deg);color:#fff;-webkit-text-stroke:7px var(--k);paint-order:stroke fill}
+.word{font-size:clamp(38px,6.4vw,64px);font-weight:900;line-height:1.35;margin:0}
+.word rt{font-size:.34em}
+.en{font-size:16px}
+.big{font-size:24px;font-weight:700;line-height:1.3}.pos{margin:8px 0 4px;font-size:16px}.pos span:first-child{display:inline-block;border:2px solid var(--k);border-radius:8px;padding:0 10px;font-weight:700;margin-right:6px}
+.choices .ro,.missed .ro{font-size:15px;line-height:1.3}.grid .ro{font-size:13px;line-height:1.3}
+.say{display:inline-block;background:#fff;border-radius:18px;padding:6px 16px;margin:10px 0;font-weight:700;font-size:19px}
+.forms{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 14px;padding:0;list-style:none;font-weight:700}
+.forms small{display:block;font-weight:500;font-size:13px}
+.ex{font-size:19px;font-weight:700;line-height:1.9;margin:0}
+.ask{border-top:2px solid var(--k);margin-top:14px;padding-top:10px}
+.ask p{margin:0}
+.ex,.q,#notes p{word-break:keep-all;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{background:var(--k);color:#fff;border-radius:24px;padding:4px 20px;font-weight:700}
+.btn.w{background:#fff;color:var(--k)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choices button{background:#fff;color:var(--k);border-radius:18px;padding:12px;font-size:21px;font-weight:700;border:4px solid #fff}
+.choices svg{max-width:150px;margin:auto}
+.choices .ok{border-color:#157a4d;background:#d6f5e3}.choices .ng{border-color:#b3261e;background:#ffe0dc}
+.q{font-size:clamp(21px,3vw,28px);font-weight:700;line-height:1.9;margin:0}
+.res{min-height:60px;margin:14px 0 0;font-weight:700}
+.missed{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;text-align:center;font-weight:700}
+.count{margin:0 0 6px;font-weight:700}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr);gap:8px}.pic{max-width:250px}}
+.bounce{animation:bo .9s ease-in-out infinite}.shake{animation:sh .28s linear infinite}.sob{animation:so 1.3s ease-in-out infinite}.pop{animation:po 1.8s ease-out infinite}.sway{animation:sw 3s ease-in-out infinite}
+@keyframes bo{50%{transform:translateY(-3%)}}@keyframes sh{25%{transform:translateX(-.8%)}75%{transform:translateX(.8%)}}@keyframes so{50%{transform:translateY(1.8%)}}@keyframes po{0%,30%,100%{transform:none}8%{transform:translateY(-6%) scale(1.03)}}@keyframes sw{50%{transform:rotate(2deg)}}
+</style>
+<main id="stage"><div class="in" id="view" aria-live="polite"></div></main>
+
+<style>
+#list{padding-block:24px}
+h2{font-size:24px;font-weight:900;line-height:1.35;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin-bottom:26px}
+.grid button{padding:0 0 8px;border-radius:18px;background:var(--soft);font-weight:700;font-size:16px;line-height:1.5;overflow:hidden}
+.grid .p{display:block;background:var(--c);margin-bottom:6px}
+.grid [aria-current=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:560px){#g0{grid-template-columns:repeat(4,minmax(0,1fr))}#g1{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(min-width:900px){#g0{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.hidew .grid .t{visibility:hidden}
+</style>
+<section id="list"><div class="in">
+<h2>まず、この8つ <span class="en">First eight</span></h2><div class="grid" id="g0"></div>
+<div id="stepbox"><h2>ステップアップの10<ruby>語<rt>ご</rt></ruby> <span class="en">Ten more</span></h2><div class="grid" id="g1"></div></div>
+</div></section>
+
+<style>
+#notes{background:#2f2650;color:#fff;padding-block:36px 44px}
+#notes .n{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px 48px}
+#notes h2{font-size:21px;margin-bottom:8px}#notes p{margin:0 0 6px}
+#notes b{color:#ffd24a;font-weight:700}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center;font-size:15px;line-height:1.4}
+.marks svg{background:#fff;border-radius:14px;margin-bottom:6px}
+</style>
+<section id="notes"><div class="in"><div class="n" id="notesbox"></div></div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// N5 kanji shown as kanji; everything else is written in kana. Add characters here to show more.
+const N5=new Set('一二三四五六七八九十百千万円日月火水木金土年時分半今何午前後毎先間人男女子父母友学生校本名語国中外上下左右東西南北大小高長白行来見聞読書話食休出入天気雨電車山川');
+const R=s=>s.replace(/\{(.+?)\|(.+?)\}/g,(m,a,b)=>[...a].every(c=>N5.has(c))?`<ruby>${a}<rt>${b}</rt></ruby>`:b).replace(/\[(.+?)\]/g,'<b>$1</b>');
+const POS={v1:['どうし（グループ1）','verb, Group 1'],v3:['どうし（グループ3）','verb, Group 3'],a:['いけいようし','i-adjective']};
+const plain=s=>s.replace(/ /g,'').replace(/\{(.+?)\|(.+?)\}/g,'$1').replace(/[\[\]]/g,'');
+const kana=s=>s.replace(/\{(.+?)\|(.+?)\}/g,'$2');
+const K='#1d1a2b',L=(d,w=5,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const P=(d,c)=>`<path d="${d}" fill="${c}"/>`,C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+
+const eyes={
+ dot:C(80,104,6.5,K)+C(120,104,6.5,K)+C(82,101.500,2,'#fff')+C(122,101.500,2,'#fff'),
+ arc:L('M70 107q10-13 20 0')+L('M110 107q10-13 20 0'),
+ shut:L('M70 102q10 10 20 0')+L('M110 102q10 10 20 0'),
+ squeeze:L('M71 97l17 8-17 8')+L('M129 97l-17 8 17 8'),
+ wide:[80,120].map(x=>`<circle cx="${x}" cy="102" r="14" fill="#fff" stroke="${K}" stroke-width="4"/>`+C(x,102,4.5,K)).join(''),
+ glare:P('M68 96l23 9q-2 10-12 9-10-2-11-18z','#fff')+P('M132 96l-23 9q2 10 12 9 10-2 11-18z','#fff')+C(82,105,5,K)+C(118,105,5,K)+L('M67 95l25 10')+L('M133 95l-25 10'),
+ wet:[80,120].map(x=>C(x,104,11,K)+C(x-3,99,4.5,'#fff')+C(x+4,109,3,'#bfe3ff')+L(`M${x-10} 113q10 6 20 0`,4,'#5aaef0')).join(''),
+ down:L('M69 102h22',4)+L('M109 102h22',4)+C(80,107,5.5,K)+C(120,107,5.5,K),
+ side:C(75,105,6,K)+C(115,105,6,K)+L('M68 98q10-4 20 0',4)+L('M108 98q10-4 20 0',4)
+};
+const brows={
+ flat:L('M70 86h19',4.500)+L('M111 86h19',4.500),up:L('M69 86q10-8 20-2',4.500)+L('M111 84q10-6 20 2',4.500),
+ high:L('M67 81q12-9 23-3',4.500)+L('M110 78q11-6 23 3',4.500),angry:L('M67 80l24 11',6.500)+L('M133 80l-24 11',6.500),
+ sad:L('M68 91q10-3 20-11',4.500)+L('M132 91q-10-3-20-11',4.500)
+};
+const mouths={
+ laugh:P('M74 121h52q-2 29-26 29t-26-29z','#8c1f35')+P('M78 121h44v7H78z','#fff')+P('M86 144q14-12 28 0-14 11-28 0z','#ff7d8c'),
+ open:P('M83 123h34q-2 19-17 19t-17-19z','#8c1f35')+P('M91 138q9-8 18 0-9 7-18 0z','#ff7d8c'),
+ smile:L('M83 124q17 15 34 0'),small:L('M90 128q10 7 20 0'),frown:L('M85 136q15-13 30 0'),
+ wail:P('M76 146q-2-25 24-25t24 25q-6 5-24 5t-24-5z','#8c1f35')+P('M86 148q14-11 28 0-12 5-28 0z','#ff7d8c'),
+ o:`<ellipse cx="100" cy="135" rx="11" ry="14" fill="#8c1f35"/>`,
+ wave:L('M78 133q6-8 11 0t11 0 11 0 11 0'),
+ grit:`<rect x="79" y="124" width="42" height="18" rx="8" fill="#fff" stroke="${K}" stroke-width="4.500"/>`+L('M79 133h42M90 125v16M100 125v16M110 125v16',2.500),
+ shout:P('M78 143l7-19q15-5 30 0l7 19q-22 7-44 0z','#8c1f35')+P('M85 124q15-5 30 0l2 6H83z','#fff'),
+ flat:L('M89 133h22'),pout:L('M88 136q12-11 24-2'),
+ sigh:`<ellipse cx="100" cy="133" rx="8" ry="6" fill="#8c1f35"/>`
+};
+const anger=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${L('M-14-5Q-5-5-5-14M5-14Q5-5 14-5M14 5Q5 5 5 14M-5 14Q-5 5-14 5',5.500,'#c4161c')}</g>`;
+const drop=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-14Q13 4 9 10 0 20-9 10-13 4 0-14z" fill="#4aa8f0" stroke="${K}" stroke-width="2.500"/></g>`;
+const star=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-14Q2-2 14 0 2 2 0 14-2 2-14 0-2-2 0-14z" fill="#fff"/>`;
+const note=(x,y)=>`<g transform="translate(${x} ${y})">${C(-5,10,6,K)}${L('M0 9V-12q10 2 11 11',4)}</g>`;
+const gloom=L('M74 60v16M84 58v22M94 57v17M106 57v21M116 58v16M126 60v20',3,'#4b5f9e');
+const blush=`<ellipse cx="66" cy="119" rx="11" ry="7" fill="#ff6f7d" opacity=".6"/><ellipse cx="134" cy="119" rx="11" ry="7" fill="#ff6f7d" opacity=".6"/>`;
+const hand=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s} 1)">${P('M-12 44Q-18 16-13 0q2-8 8-5l1-6q4-6 9 0l1 3q6-3 8 3l1 4q6 0 5 8-1 18-8 37z','SKIN')}${L('M-3-3v12M6-3v11M14 4v8',2,'#0003')}</g>`;
+const extras={
+ laugh:drop(60,112,.45)+drop(140,112,.45)+blush,anger:anger(154,50,1.200)+C(30,74,9,'#fff')+C(18,66,6,'#fff')+`<ellipse cx="100" cy="116" rx="46" ry="30" fill="#ff3b30" opacity=".16"/>`,
+ cry:P('M70 108q10 6 20 0l3 48q-14 12-27-2z','#7cc4fa')+P('M110 108q10 6 20 0l4 46q-13 14-27 2z','#7cc4fa')+drop(40,130,.7)+drop(160,130,.7),
+ bang:L('M166 30l-4 26M182 40l-10 22',7,'#fff')+C(160,68,4.500,'#fff')+C(167,73,4.500,'#fff')+L('M34 30l8 16M18 52l16 8M50 18l4 16',6,'#fff'),
+ happy:blush+star(34,48,1.200)+star(168,58)+star(156,28,.6),tear:drop(128,124,.6)+gloom,notes:blush+note(30,60)+note(168,48),
+ fear:gloom+drop(158,82,.7)+L('M30 100q-7 8 0 16t0 16M170 110q7 8 0 16t0 16',4,'#fff'),
+ lonely:P('M152 30q14 4 18 18 8-2 10 6l-14 4q-12-8-14-28z','#c9792b')+L('M154 32q8 14 20 26',2,'#7a430f'),
+ shy:`<ellipse cx="100" cy="117" rx="47" ry="17" fill="#ff4d62" opacity=".45"/>`+L('M60 119l5-8M69 121l5-8M126 121l5-8M135 119l5-8',3,'#c62a45')+drop(154,66,.7),
+ trouble:drop(150,70,1.100)+`<text x="20" y="66" font-size="44" font-weight="900" fill="#fff">?</text>`,
+ worry:drop(152,78,.8)+[0,1,2].map(i=>C(172-i*9,54+i*11,10-i*3,'#fff')).join(''),
+ nerve:drop(154,66,.8)+drop(46,72,.6)+drop(160,96,.6)+P('M30 152q-18-14-11-25 7-8 12 2 6-10 12-2 6 11-13 25z','#e0314b')+L('M10 122q-5 8 0 18M54 122q5 8 0 18',4,'#fff'),
+ gakkari:gloom+[0,1,2].map(i=>L(`M${150+i*14} 34v${30-i*6}`,5,'#4b5f9e')).join(''),
+ relief:blush+P('M122 138q10-9 20-3 12-6 16 4 8 8-4 13-20 5-32-14z','#fff'),
+ irk:anger(152,52)+L('M22 46l12 8-14 10 16 10-12 10',5,'#fff'),
+ moved:blush+drop(70,128,.5)+star(30,60,1.100)+star(170,44,1.300)+star(160,82,.6),
+ regret:drop(66,120,.5)+anger(156,54,.75)+`<ellipse cx="100" cy="117" rx="44" ry="18" fill="#ff5147" opacity=".22"/>`
+};
+const who=[
+ {skin:'#ffd9bd',hair:'#33262b',top:'#3467c9',b:h=>P('M42 108C36 50 68 34 100 34s64 16 58 74l3 46q-16 8-30 2V80H69v76q-14 6-30-2z',h),f:h=>P('M49 104C47 62 70 46 100 46s53 16 51 58q-6-22-20-28-32 8-62 0-14 6-20 28z',h)},
+ {skin:'#e8b088',hair:'#2a1c17',top:'#1f8a70',b:()=>'',f:h=>P('M48 104C40 56 64 34 102 38c40-4 58 26 50 66l-7-8c0-12-5-18-11-23-20 6-44 5-60-3-11 6-16 14-18 26z',h)},
+ {skin:'#a86a43',hair:'#1e1414',top:'#f4f0ff',b:h=>[[54,74],[60,54],[78,40],[100,35],[122,40],[140,54],[146,74],[48,94],[152,94]].map(p=>C(...p,17,h)).join(''),f:h=>[[62,68],[78,61],[94,58],[110,59],[126,62],[139,69]].map(p=>C(...p,12,h)).join('')},
+ {skin:'#ffe1cc',hair:'#b4602a',top:'#8a3fa0',b:h=>C(100,30,19,h),f:h=>P('M48 106C44 60 68 42 100 42s57 18 52 64c-5-22-18-33-38-41-16 13-38 17-55 23-5 4-8 10-11 18z',h)}
+];
+const face=(w,quiet)=>{const p=who[w.p];
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="${quiet?'気もちのえ':w.en}">${p.b(p.hair)}${P('M30 202q2-38 50-42h40q48 4 50 42z',p.top)}${P('M86 144h28v18q-14 14-28 0z',p.skin)}${P('M86 152q14 10 28 0v5q-14 8-28 0z','#0002')}${C(50,108,9,p.skin)+C(150,108,9,p.skin)}<ellipse cx="100" cy="106" rx="50" ry="52" fill="${p.skin}"/>${p.f(p.hair)}${w.x==='anger'||w.x==='shy'||w.x==='regret'||w.x==='cry'?extras[w.x]+brows[w.b]+eyes[w.e]+mouths[w.m]:brows[w.b]+eyes[w.e]+mouths[w.m]+extras[w.x]}${w.h?(hand(48,132,1)+hand(152,132,-1)).replaceAll('SKIN',p.skin):''}</svg>`};
+
+const V=(a,b,c)=>[['ていねい',a],['{今|いま} now',b],['{過去|かこ} past',c]],A=(a,b,c)=>[['ていねい',a],['ない not',b],['{過去|かこ} past',c]];
+const Y='#ffd24a',RED='#ff7f6b',B='#8fc1f5',PU='#b9a4ee',PK='#ffb0c1',O='#ffb066',T='#86d8cb';
+const W=[
+{id:'warau',r:'warau',k:'v1',w:'{笑|わら}う',en:'to laugh, to smile',c:Y,p:1,e:'squeeze',b:'up',m:'laugh',x:'laugh',a:'bounce',o:'げらげら',s:'はははは！',f:V('{笑|わら}います','{笑|わら}っています','{笑|わら}いました'),ex:'{弟|おとうと}は テレビを {見|み}て、げらげら {笑|わら}っています。',t:'My little brother is watching TV and laughing out loud.',q:'{最近|さいきん}、どんな ことで {笑|わら}いましたか。',sc:'{友|とも}だちが、とても おもしろい {話|はなし}を しました。'},
+{id:'okoru',r:'okoru',k:'v1',w:'{怒|おこ}る',en:'to get angry',c:RED,p:0,e:'glare',b:'angry',m:'shout',x:'anger',a:'shake',o:'ぷんぷん',s:'もう！',f:V('{怒|おこ}ります','{怒|おこ}っています','{怒|おこ}りました'),ex:'{弟|おとうと}が うそを ついたので、{母|はは}は {怒|おこ}りました。',t:'My mother got angry because my little brother told a lie.',q:'どんな とき、{怒|おこ}りますか。',sc:'{弟|おとうと}が、わたしの ケーキを {全部|ぜんぶ} {食|た}べました。「こら！」'},
+{id:'naku',r:'naku',k:'v1',w:'{泣|な}く',en:'to cry',c:B,p:3,e:'shut',b:'sad',m:'wail',x:'cry',a:'sob',o:'わんわん',s:'えーん！',f:V('{泣|な}きます','{泣|な}いています','{泣|な}きました'),ex:'{赤|あか}ちゃんが {大|おお}きい {声|こえ}で {泣|な}いています。',t:'The baby is crying loudly.',q:'{映画|えいが}を {見|み}て、{泣|な}いた ことが ありますか。',sc:'{子|こ}どもが {転|ころ}びました。ひざが とても {痛|いた}いです。「えーん！」'},
+{id:'bikkuri',r:'bikkuri suru',k:'v3',w:'びっくりする',en:'to be surprised (also おどろく)',c:O,p:2,e:'wide',b:'high',m:'o',x:'bang',a:'pop',o:'びくっ',s:'えっ！',f:V('びっくりします','びっくりしています','びっくりしました'),ex:'{急|きゅう}に {大|おお}きい {音|おと}が して、びっくりしました。',t:'There was a sudden loud noise and I was startled.',q:'{日本|にほん}の {文化|ぶんか}で、{何|なに}に びっくりしましたか。',sc:'{後|うし}ろから、{急|きゅう}に「わっ！」と {言|い}われました。'},
+{id:'ureshii',r:'ureshii',k:'a',w:'うれしい',en:'happy, glad',c:PK,p:0,e:'arc',b:'up',m:'open',x:'happy',a:'bounce',o:'にこにこ',s:'やった！',f:A('うれしいです','うれしくないです','うれしかったです'),ex:'{友|とも}だちに プレゼントを もらって、うれしかったです。',t:'I was happy to get a present from my friend.',q:'{最近|さいきん}、うれしかった ことは {何|なん}ですか。',sc:'{誕生日|たんじょうび}に、ほしかった {時計|とけい}を もらいました。'},
+{id:'kanashii',r:'kanashii',k:'a',w:'{悲|かな}しい',en:'sad',c:B,p:1,e:'dot',b:'sad',m:'frown',x:'tear',a:'sway',o:'しくしく',s:'どうして…',f:A('{悲|かな}しいです','{悲|かな}しくないです','{悲|かな}しかったです'),ex:'{大切|たいせつ}な {写真|しゃしん}を なくして、{悲|かな}しいです。',t:'I am sad because I lost an important photo.',q:'{悲|かな}しい とき、{何|なに}を しますか。',sc:'{仲|なか}の いい {友|とも}だちと、もう {会|あ}う ことが できません。'},
+{id:'tanoshii',r:'tanoshii',k:'a',w:'{楽|たの}しい',en:'fun, enjoyable',c:Y,p:2,e:'arc',b:'high',m:'laugh',x:'notes',a:'bounce',o:'うきうき',s:'{最高|さいこう}！',f:A('{楽|たの}しいです','{楽|たの}しくないです','{楽|たの}しかったです'),ex:'みんなで {歌|うた}を {歌|うた}って、{楽|たの}しかったです。',t:'We all sang together and it was fun.',q:'{何|なに}を している とき、いちばん {楽|たの}しいですか。',sc:'{友|とも}だちと {遊園地|ゆうえんち}で、{一日中|いちにちじゅう} {遊|あそ}んでいます。'},
+{id:'kowai',r:'kowai',k:'a',w:'{怖|こわ}い',en:'scary, to be scared',c:PU,p:3,e:'wide',b:'sad',m:'wave',x:'fear',a:'shake',h:1,o:'ぶるぶる',s:'きゃー！',f:A('{怖|こわ}いです','{怖|こわ}くないです','{怖|こわ}かったです'),ex:'{夜|よる}、{一人|ひとり}で {暗|くら}い {道|みち}を {歩|ある}くのは {怖|こわ}いです。',t:'Walking alone on a dark road at night is scary.',q:'{子|こ}どもの とき、{何|なに}が {怖|こわ}かったですか。',sc:'{夜|よる}、だれも いない {部屋|へや}から、{変|へん}な {音|おと}が します。'},
+{id:'sabishii',r:'sabishii',k:'a',w:'{寂|さび}しい',en:'lonely',c:B,p:0,e:'side',b:'sad',m:'flat',x:'lonely',a:'sway',o:'ぽつん',s:'{会|あ}いたいなあ…',f:A('{寂|さび}しいです','{寂|さび}しくないです','{寂|さび}しかったです'),ex:'{家族|かぞく}と {離|はな}れて {住|す}んでいるので、ときどき {寂|さび}しいです。',t:'I live away from my family, so I sometimes feel lonely.',q:'{寂|さび}しい とき、だれに {連絡|れんらく}しますか。',sc:'{今日|きょう}は だれとも {話|はな}していません。{一人|ひとり}で {晩|ばん}ごはんを {食|た}べています。'},
+{id:'hazukashii',r:'hazukashii',k:'a',w:'{恥|は}ずかしい',en:'embarrassed, shy',c:PK,p:3,e:'side',b:'sad',m:'wave',x:'shy',a:'sway',h:1,o:'もじもじ',s:'{見|み}ないで！',f:A('{恥|は}ずかしいです','{恥|は}ずかしくないです','{恥|は}ずかしかったです'),ex:'みんなの {前|まえ}で {転|ころ}んで、{恥|は}ずかしかったです。',t:'I fell down in front of everyone and was embarrassed.',q:'ことばを まちがえて、{恥|は}ずかしかった ことが ありますか。',sc:'{教室|きょうしつ}で、{先生|せんせい}を「お{母|かあ}さん」と {呼|よ}んでしまいました。'},
+{id:'komaru',r:'komaru',k:'v1',w:'{困|こま}る',en:'to be in trouble, not know what to do',c:T,p:1,e:'dot',b:'sad',m:'wave',x:'trouble',a:'sway',o:'おろおろ',s:'どうしよう…',f:V('{困|こま}ります','{困|こま}っています','{困|こま}りました'),ex:'{電車|でんしゃ}に {財布|さいふ}を {忘|わす}れて、{困|こま}っています。',t:'I left my wallet on the train and I don’t know what to do.',q:'{旅行|りょこう}で {困|こま}った ことが ありますか。',sc:'{知|し}らない {町|まち}で スマホの {電池|でんち}が なくなりました。{道|みち}が わかりません。'},
+{id:'shinpai',r:'shinpai suru',k:'v3',w:'{心配|しんぱい}する',en:'to worry',c:T,p:2,e:'dot',b:'sad',m:'frown',x:'worry',a:'sway',o:'はらはら',s:'{大丈夫|だいじょうぶ}かな…',f:V('{心配|しんぱい}します','{心配|しんぱい}しています','{心配|しんぱい}しました'),ex:'{母|はは}は、{一人|ひとり}で {住|す}んでいる {私|わたし}を {心配|しんぱい}しています。',t:'My mother worries about me because I live alone.',q:'{今|いま}、{何|なに}か {心配|しんぱい}している ことが ありますか。',sc:'{夜|よる} {遅|おそ}いのに、{子|こ}どもが まだ {帰|かえ}ってきません。'},
+{id:'kincho',r:'kinchō suru',k:'v3',w:'{緊張|きんちょう}する',en:'to be nervous',c:O,p:0,e:'wide',b:'flat',m:'grit',x:'nerve',a:'shake',o:'どきどき',s:'ふう…、{落|お}ち{着|つ}いて…',f:V('{緊張|きんちょう}します','{緊張|きんちょう}しています','{緊張|きんちょう}しました'),ex:'{明日|あした}は {面接|めんせつ}なので、{緊張|きんちょう}しています。',t:'I am nervous because I have an interview tomorrow.',q:'{緊張|きんちょう}した とき、どう しますか。',sc:'もうすぐ スピーチが {始|はじ}まります。みんなが わたしを {見|み}ています。'},
+{id:'gakkari',r:'gakkari suru',k:'v3',w:'がっかりする',en:'to be disappointed',c:B,p:2,e:'down',b:'sad',m:'sigh',x:'gakkari',a:'sway',o:'しょんぼり',s:'はあ…',f:V('がっかりします','がっかりしています','がっかりしました'),ex:'{旅行|りょこう}が {中止|ちゅうし}に なって、がっかりしました。',t:'I was disappointed because the trip was cancelled.',q:'{何|なに}かに がっかりした ことが ありますか。',sc:'{楽|たの}しみに していた コンサートが、{中止|ちゅうし}に なりました。'},
+{id:'anshin',r:'anshin suru',k:'v3',w:'{安心|あんしん}する',en:'to feel relieved',c:T,p:3,e:'shut',b:'up',m:'small',x:'relief',a:'sway',o:'ほっ',s:'ああ、よかった。',f:V('{安心|あんしん}します','{安心|あんしん}しています','{安心|あんしん}しました'),ex:'なくした {鍵|かぎ}が {見|み}つかって、{安心|あんしん}しました。',t:'I was relieved because I found my lost key.',q:'だれと いると、{安心|あんしん}しますか。',sc:'なくしたと {思|おも}った パスポートが、かばんの {中|なか}に ありました。'},
+{id:'iraira',r:'iraira suru',k:'v3',w:'イライラする',en:'to be irritated',c:RED,p:1,e:'glare',b:'angry',m:'wave',x:'irk',a:'shake',o:'イライラ',s:'まだ？',f:V('イライラします','イライラしています','イライラしました'),ex:'バスが なかなか {来|こ}なくて、イライラしています。',t:'The bus just won’t come and I’m getting irritated.',q:'どんな とき、イライラしますか。',sc:'{急|いそ}いでいるのに、パソコンが ぜんぜん {動|うご}きません。'},
+{id:'kando',r:'kandō suru',k:'v3',w:'{感動|かんどう}する',en:'to be deeply moved',c:PK,p:1,e:'wet',b:'up',m:'smile',x:'moved',a:'sway',o:'じーん',s:'すばらしい…',f:V('{感動|かんどう}します','{感動|かんどう}しています','{感動|かんどう}しました'),ex:'この {本|ほん}を {読|よ}んで、とても {感動|かんどう}しました。',t:'I read this book and was deeply moved.',q:'{最近|さいきん}、{何|なに}に {感動|かんどう}しましたか。',sc:'{映画|えいが}の {最後|さいご}が すばらしくて、{胸|むね}が いっぱいに なりました。'},
+{id:'kuyashii',r:'kuyashii',k:'a',w:'{悔|くや}しい',en:'frustrated at losing or falling short',c:RED,p:0,e:'squeeze',b:'angry',m:'grit',x:'regret',a:'shake',o:'くーっ',s:'もう{少|すこ}しだったのに！',f:A('{悔|くや}しいです','{悔|くや}しくないです','{悔|くや}しかったです'),ex:'あと {一点|いってん}で {合格|ごうかく}だったのに。{悔|くや}しいです。',t:'I was one point short of passing. It’s so frustrating.',q:'{何|なに}かに {負|ま}けて、{悔|くや}しかった ことが ありますか。',sc:'たくさん {練習|れんしゅう}したのに、{試合|しあい}で {負|ま}けました。あと {一点|いってん}でした。'}
+];
+const near=['warau ureshii tanoshii anshin kando','naku kanashii sabishii gakkari kuyashii kando','okoru iraira kuyashii gakkari shinpai','bikkuri kowai kincho shinpai','komaru shinpai kincho hazukashii kowai','komaru iraira gakkari kanashii','bikkuri kando anshin','hazukashii bikkuri komaru kuyashii'].map(s=>s.split(' '));
+const clash=(a,b)=>near.some(g=>g.includes(a)&&g.includes(b));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let opt={furi:true,roma:true,en:true,hide:false,step:true},mode='learn',cur=0,shown=false,quiz=null;
+try{Object.assign(opt,JSON.parse(localStorage.getItem('kimochi')||'{}'))}catch(e){}
+const pool=()=>opt.step?W:W.slice(0,8);
+const canSay='speechSynthesis' in window;
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ja'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+const set=c=>$('#stage').style.setProperty('--c',c);
+
+const learn=()=>{const w=W[cur],open=!opt.hide||shown;set(w.c);
+ $('#view').innerHTML=`<div class="two"><div class="pic"><div class="${w.a}">${face(w,!open)}</div>${open?`<span class="ono">${w.o}</span>`:''}</div><div>${open?`
+ <p class="word">${R(w.w)}</p><div class="ro big">${w.r}</div><p class="pos"><span>${POS[w.k][0]}</span> <span class="en">${POS[w.k][1]}</span></p><div class="en">${w.en}</div><div class="say">「${R(w.s)}」</div>
+ <ul class="forms">${w.f.map(f=>`<li><small>${R(f[0])}</small>${R(f[1])}</li>`).join('')}</ul>
+ <p class="ex">${R(w.ex)}</p><div class="en">${w.t}</div>
+ <div class="ask"><p>${R('{話|はな}しましょう')}</p><p class="ex">${R(w.q)}</p></div>`
+ :`<p class="q">この{}</p>`.replace('この{}',R('どんな{気|き}もちですか。'))+`<div class="row"><button class="btn" id="open">こたえを${R('{見|み}')}る</button></div>`}
+ <div class="row"><button class="btn w" id="prev">${R('{前|まえ}')}へ</button><button class="btn" id="next">${R('{次|つぎ}')}へ</button>${open&&canSay?`<button class="btn w" id="say1">ことばを${R('{聞|き}')}く</button><button class="btn w" id="say2">${R('{文|ぶん}')}を${R('{聞|き}')}く</button>`:''}<button class="btn w" id="rand">どれか${R('{一枚|いちまい}')}</button></div></div></div>`;
+ document.querySelectorAll('.grid button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==cur))};
+const go=i=>{cur=i;shown=false;learn()};
+const step=d=>{const n=pool().length;go(((cur+d)%n+n)%n)};
+
+const start=()=>{quiz={qs:shuf(pool()).slice(0,mode==='scene'?8:10),i:0,ok:0,miss:[],done:false};ask()};
+const ask=()=>{const z=quiz,w=z.qs[z.i];
+ if(!w){set(Y);$('#view').innerHTML=`<p class="word">${z.qs.length}${R('もんちゅう')} ${z.ok}${R('{問|もん}')}${R('{正解|せいかい}')}</p>${z.miss.length?`<p class="ex">もう${R('{一度|いちど}{見|み}')}ましょう。</p><div class="missed">${z.miss.map(m=>`<div>${face(m)}${R(m.w)}<span class="ro">${m.r}</span></div>`).join('')}</div>`:`<p class="ex">${R('{全部|ぜんぶ}')}できました！</p>`}<div class="row"><button class="btn" id="again">もう${R('{一度|いちど}')}</button><button class="btn w" id="back">「おぼえる」にもどる</button></div>`;return}
+ z.done=false;z.ch=shuf([w,...shuf(pool().filter(o=>o!==w&&!clash(o.id,w.id))).slice(0,3)]);
+ set(mode==='face'?w.c:Y);
+ const ch=`<div class="choices">${z.ch.map((o,i)=>`<button data-c="${i}">${mode==='scene'?face(o):''}${R(o.w)}<span class="ro">${o.r}</span></button>`).join('')}</div>`;
+ $('#view').innerHTML=`<p class="count">${z.i+1} / ${z.qs.length}</p><div class="two"><div>${mode==='face'?`<div class="pic"><div class="${w.a}">${face(w,true)}</div></div>`:`<p class="q">${R(w.sc)}</p><p class="ex" style="margin-top:14px">どんな${R('{気|き}もち')}ですか。</p>`}${mode==='scene'?'<div class="res" id="res"></div>':''}</div><div>${mode==='face'?`<p class="q" style="margin-bottom:10px">${R('どんな{気|き}もちですか。')}</p>`:''}${ch}${mode==='face'?'<div class="res" id="res"></div>':''}</div></div>`};
+const answer=i=>{const z=quiz,w=z.qs[z.i];if(z.done)return;z.done=true;const good=z.ch[i]===w;good?z.ok++:z.miss.push(w);
+ document.querySelectorAll('[data-c]').forEach(b=>{const o=z.ch[b.dataset.c];if(o===w)b.className='ok';else if(b.dataset.c==i)b.className='ng'});
+ $('#res').innerHTML=`${good?'そうです！':`${R('{答|こた}')}えは「${R(w.w)}」です。`}「${R(w.s)}」<div class="en">${w.en}</div><div class="row"><button class="btn" id="nextq">${R('{次|つぎ}')}へ</button></div>`;
+ $('#nextq').focus({preventScroll:true})};
+
+const paint=()=>{const b=document.body.classList;b.toggle('nofuri',!opt.furi);b.toggle('noen',!opt.en);b.toggle('noroma',!opt.roma);b.toggle('hidew',opt.hide);
+ document.querySelectorAll('[data-o]').forEach(e=>e.setAttribute('aria-pressed',opt[e.dataset.o]));
+ document.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.m===mode));
+ $('#stepbox').hidden=!opt.step;$('#list').hidden=$('#notes').hidden=mode!=='learn';$('#o-hide').hidden=mode!=='learn';
+ try{localStorage.setItem('kimochi',JSON.stringify(opt))}catch(e){}};
+
+const tile=(w,i)=>`<button data-i="${i}"><span class="p" style="--c:${w.c}">${face(w,true)}</span><span class="t">${R(w.w)}<span class="ro">${w.r}</span></span></button>`;
+$('#g0').innerHTML=W.slice(0,8).map(tile).join('');$('#g1').innerHTML=W.slice(8).map((w,i)=>tile(w,i+8)).join('');
+const mk=(g,t)=>`<div><svg viewBox="-24 -24 48 48">${g}</svg>${t}</div>`;
+const N=[
+['うれしい と {楽|たの}しい',['プレゼントを もらって、[うれしい]です。','パーティーは、とても [{楽|たの}しかった]です。'],'うれしい: something good happened to you. たのしい: you enjoy the time or activity.'],
+['{怒|おこ}ります と {怒|おこ}っています',['{先生|せんせい}は {今|いま}、[{怒|おこ}っています]。','{先生|せんせい}は、ときどき [{怒|おこ}ります]。'],'Use 〜ています for how someone is right now.'],
+['ほかの{人|ひと}の{気|き}もち',['{私|わたし}は [うれしい]です。','{田中|たなか}さんは [うれしそう]です。','{妹|いもうと}は {犬|いぬ}を [{怖|こわ}がっています]。'],'For other people’s feelings, use 〜そうです or 〜がっています, not plain うれしいです.'],
+['{理由|りゆう}は「〜て」',['{音|おと}が {大|おお}きく[て]、びっくりしました。','{手紙|てがみ}を {読|よ}ん[で]、{泣|な}きました。'],'The て-form can give the reason for a feeling.']
+];
+$('#notesbox').innerHTML=N.map(n=>`<div><h2>${R(n[0])}</h2>${n[1].map(s=>`<p>${R(s)}</p>`).join('')}<div class="en">${n[2]}</div></div>`).join('')+`<div><h2>${R('まんがの{気|き}もちマーク')}</h2><div class="marks">${mk(anger(0,0,1.1),R('{怒|おこ}る'))+mk(drop(0,-2,1.1),R('{困|こま}る'))+mk(L('M-14-14v22M-5-14v28M5-14v18M14-14v25',4,'#4b5f9e'),'がっかり')+mk(note(-1,0),R('{楽|たの}しい'))}</div><div class="en" style="margin-top:8px">Marks used in manga to show feelings.</div></div>`;
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.m){mode=d.m;paint();mode==='learn'?go(cur):start()}
+ else if(d.o){opt[d.o]=!opt[d.o];if(d.o==='step'&&cur>=pool().length)cur=0;if(d.o==='hide')shown=false;paint();if(mode==='learn')learn();else if(d.o==='step')start()}
+ else if(d.i){go(+d.i);scrollTo({top:$('#stage').offsetTop-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(d.c)answer(+d.c);
+ else({open(){shown=true;learn()},prev(){step(-1)},next(){step(1)},rand(){const n=pool().length;go((cur+1+Math.floor(Math.random()*(n-1)))%n)},say1(){say(kana(W[cur].w))},say2(){say(plain(W[cur].ex))},nextq(){quiz.i++;ask()},again(){start()},back(){mode='learn';paint();learn()}})[b.id]?.()});
+document.addEventListener('keydown',e=>{if(mode!=='learn')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+paint();learn();
+}
+</script></body></html>
