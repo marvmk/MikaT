@@ -70,16 +70,17 @@
             <div id="input-container" class="w-full space-y-4">
                 <div class="flex items-center space-x-2">
                     <input type="text" id="user-input" autocomplete="off"
-                           class="flex-grow p-4 text-xl font-bold border-4 border-slate-100 rounded-2xl text-center focus:border-teal-500 focus:outline-none transition-all"
+                           style="min-width:0" class="flex-grow p-4 text-xl font-bold border-4 border-slate-100 rounded-2xl text-center focus:border-teal-500 focus:outline-none transition-all"
                            placeholder="...">
                     <button id="mic-btn" onclick="toggleVoiceInput()"
-                            class="w-14 h-14 flex items-center justify-center bg-teal-600 text-white rounded-2xl shadow-lg transition-all active:scale-90">
+                            aria-label="Voice / 音声で答える" style="flex-shrink:0" class="w-14 h-14 flex items-center justify-center bg-teal-600 text-white rounded-2xl shadow-lg transition-all active:scale-90">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
                         </svg>
                     </button>
                 </div>
                 <div id="listening-status" class="hidden text-center text-red-500 font-bold text-xs animate-pulse italic">Listening... / 聞き取り中...</div>
+                <div id="voice-msg" role="status" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-sm text-amber-900 leading-relaxed"></div>
                 <button onclick="checkAnswer()" class="w-full py-5 bg-teal-600 text-white rounded-2xl font-black text-xl shadow-lg active:scale-95 transition-all">CHECK / 確認</button>
             </div>
 
@@ -416,7 +417,8 @@
             try { localStorage.setItem('practice-mode', m); } catch (e) {}
             $('mode-card').classList.toggle('mode-on', m === 'card');
             $('mode-voice').classList.toggle('mode-on', m === 'voice');
-            if (recognition && isListening) recognition.stop();
+            dropSpeech();
+            say3();
             startSession();
         }
 
@@ -529,7 +531,10 @@
             return katakanaToHiragana((str || "").normalize("NFKC").replace(/[\s　。、，,．.？?！!・「」『』（）()〜~ー-]/g, ""));
         }
         function isMatch(candidate, verb) {
-            const c = normalize(candidate);
+            let c = normalize(candidate);
+            // 同じことばが2回つながって届くことがある（「して」→「してして」）
+            const half = c.slice(0, c.length / 2);
+            if (half && half + half === c) c = half;
             if (!c) return false;
             const accepted = [verb.ans.kana, verb.ans.kanji, ...(homophoneMap[verb.ans.kana] || [])].map(normalize);
             if (accepted.includes(c)) return true;
@@ -545,70 +550,115 @@
             checkAnswer(candidates);
         }
 
-        function initSpeech() {
-            if (!SpeechRecognition) return;
+        function say3(ja, en, it) {
+            const m = $('voice-msg');
+            m.innerHTML = ja ? `<b>${ja}</b><br>${en}<br><i>${it}</i>` : '';
+            m.classList.toggle('hidden', !ja);
+        }
+        const NOT_WORKING = ['マイクが うごきません。Safari か Chrome で このページを ひらいて ください。LINE などの アプリの 中では 使えません。', 'The microphone isn’t responding. Open this page in Safari or Chrome, not inside another app.', 'Il microfono non risponde. Apri questa pagina in Safari o Chrome, non dentro un’altra app.'];
+        const WAITING = ['マイクが まだ はじまりません。「許可」の 画面が 出て いたら、「許可」を おして ください。出て いなければ、Safari か Chrome で ひらいて ください。LINE などの アプリの 中では 使えません。', 'The microphone hasn’t started. If your browser is asking, tap “Allow”. If not, open this page in Safari or Chrome, not inside another app.', 'Il microfono non è ancora partito. Se il browser lo chiede, tocca “Consenti”. Altrimenti apri la pagina in Safari o Chrome, non dentro un’altra app.'];
+        const MESSAGES = {
+            'not-allowed': ['マイクが オフに なって います。ブラウザの せっていで マイクを「許可」に して ください。iPhone は「設定」で 音声入力も オンに して ください。', 'The microphone is blocked. Allow it in your browser settings. On iPhone, also turn on Dictation in Settings.', 'Il microfono è bloccato. Consentilo nelle impostazioni del browser. Su iPhone attiva anche la Dettatura.'],
+            'no-speech': ['聞こえませんでした。🎙️を おして、もう一度 言って ください。', 'I didn’t hear anything. Tap 🎙️ and try again.', 'Non ho sentito nulla. Tocca 🎙️ e riprova.'],
+            'audio-capture': ['マイクが 見つかりません。', 'No microphone found.', 'Microfono non trovato.'],
+            'network': ['インターネットに つながって いないか、この ブラウザでは 使えません。Safari か Chrome で ためして ください。', 'No connection, or this browser doesn’t support it. Try Safari or Chrome.', 'Nessuna connessione o browser non supportato. Prova Safari o Chrome.'],
+            'language-not-supported': ['この ブラウザでは 日本語が 使えません。Safari か Chrome で ためして ください。', 'Japanese isn’t supported in this browser. Try Safari or Chrome.', 'Il giapponese non è supportato in questo browser. Prova Safari o Chrome.']
+        };
+        MESSAGES['service-not-allowed'] = MESSAGES['not-allowed'];
+
+        function setListening(v) {
+            isListening = v;
+            $('mic-btn').classList.toggle('mic-active', v);
+            $('listening-status').classList.toggle('hidden', !v);
+        }
+
+        // 聞き取りをやめる。前の聞き取りの結果は、もう使わない
+        function dropSpeech() {
+            const r = recognition;
+            recognition = null;
+            clearTimeout(silenceTimer);
+            clearTimeout(maxTimer);
+            setListening(false);
+            if (r) { try { r.abort(); } catch (e) {} }
+        }
+
+        // 毎回あたらしく作る（同じものを使い回すと、2回目から動かないブラウザがあるため）
+        function startSpeech(retry) {
+            dropSpeech();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            say3();
+            latestCandidates = [];
+            const r = new SpeechRecognition();
+            const mine = () => recognition === r;
+            let failed = false, started = false;
+            recognition = r;
+            r.lang = 'ja-JP';
+            // Safari は語尾を切らないよう連続モード。Android は連続モードだと同じことばが重なるので使わない
+            r.continuous = !/Android/i.test(navigator.userAgent);
+            r.interimResults = true;
+            r.maxAlternatives = 10;
+
+            r.onstart = () => {
+                if (!mine()) return;
+                started = true;
+                say3();
+                setListening(true);
+                clearTimeout(maxTimer);
+                maxTimer = setTimeout(() => { if (mine()) endSpeech(); }, 8000);
+            };
+            r.onerror = (e) => {
+                if (!mine() || e.error === 'aborted') return;
+                console.error(e);
+                failed = true;
+                say3(...(MESSAGES[e.error] || NOT_WORKING));
+            };
+            r.onend = () => {
+                if (!mine()) return;
+                // 始まる前に切れたときは、1回だけ自動でやり直す
+                if (!started && !failed && !retry) { setTimeout(() => { if (mine()) startSpeech(true); }, 300); return; }
+                endSpeech(failed);
+            };
+            r.onresult = (event) => {
+                if (!mine() || isChecking) return;
+                let prefix = "";
+                for (let i = 0; i < event.results.length - 1; i++) prefix += event.results[i][0].transcript;
+                const last = event.results[event.results.length - 1];
+                const candidates = [];
+                for (let i = 0; i < last.length; i++) candidates.push(prefix + last[i].transcript);
+                latestCandidates = candidates;
+                $('user-input').value = candidates[0].replace(/[\s　。、？！.?!]/g, "");
+                if (candidates.some(c => isMatch(c, queue[0]))) { endSpeech(); return; }
+                clearTimeout(silenceTimer);
+                silenceTimer = setTimeout(() => { if (mine()) endSpeech(); }, 1500);
+            };
+            // はじまらないときは、だまって止まらずに知らせる（許可の画面が出ているあいだは待つ）
+            maxTimer = setTimeout(() => { if (mine() && !isListening) say3(...WAITING); }, 4000);
             try {
-                recognition = new SpeechRecognition();
-                recognition.lang = 'ja-JP';
-                // Safari が語尾を切らないよう連続モードで聞き、こちらで止める
-                recognition.continuous = true;
-                recognition.interimResults = true;
-                recognition.maxAlternatives = 10;
-
-                recognition.onstart = () => {
-                    isListening = true;
-                    latestCandidates = [];
-                    $('mic-btn').classList.add('mic-active');
-                    $('listening-status').classList.remove('hidden');
-                    clearTimeout(maxTimer);
-                    maxTimer = setTimeout(() => { if (isListening) recognition.stop(); }, 8000);
-                };
-                recognition.onend = () => {
-                    isListening = false;
-                    clearTimeout(silenceTimer);
-                    clearTimeout(maxTimer);
-                    $('mic-btn').classList.remove('mic-active');
-                    $('listening-status').classList.add('hidden');
-                    if (mode === 'voice' && !isChecking && latestCandidates.length > 0) finishVoice(latestCandidates);
-                };
-                recognition.onerror = (e) => { console.error(e); };
-                recognition.onresult = (event) => {
-                    if (isChecking) return;
-                    let prefix = "";
-                    for (let i = 0; i < event.results.length - 1; i++) prefix += event.results[i][0].transcript;
-                    const last = event.results[event.results.length - 1];
-                    const candidates = [];
-                    for (let i = 0; i < last.length; i++) candidates.push(prefix + last[i].transcript);
-                    latestCandidates = candidates;
-                    $('user-input').value = candidates[0].replace(/[\s　。、？！.?!]/g, "");
-
-                    if (candidates.some(c => isMatch(c, queue[0]))) {
-                        clearTimeout(silenceTimer);
-                        finishVoice(candidates);
-                        recognition.stop();
-                        return;
-                    }
-                    clearTimeout(silenceTimer);
-                    silenceTimer = setTimeout(() => { if (isListening) recognition.stop(); }, 1500);
-                };
+                r.start();
             } catch (err) {
-                console.error("Speech recognition error:", err);
+                console.error(err);
+                recognition = null;
+                clearTimeout(maxTimer);
+                if (!retry) setTimeout(() => startSpeech(true), 300);
+                else say3(...NOT_WORKING);
             }
         }
 
+        // 聞き取りを終えて、聞こえたことばがあれば答え合わせをする
+        function endSpeech(failed) {
+            const heard = latestCandidates;
+            dropSpeech();
+            if (mode !== 'voice' || isChecking) return;
+            if (heard.length > 0) { say3(); finishVoice(heard); }
+            else if (!failed) say3(...MESSAGES['no-speech']);
+        }
+
         function toggleVoiceInput() {
-            if (!recognition) initSpeech();
-            if (!recognition) {
-                alert("Speech recognition is not available. Please open in Safari or Chrome via https. / 音声認識が使えません。SafariかChromeで開いてください。");
-                return;
-            }
-            if (isListening) {
-                recognition.stop();
-            } else {
-                $('user-input').value = "";
-                try { recognition.start(); }
-                catch (e) { recognition.stop(); setTimeout(() => recognition.start(), 200); }
-            }
+            if (isChecking) return;
+            if (!SpeechRecognition) { say3(...NOT_WORKING); return; }
+            if (isListening) { endSpeech(); return; }
+            $('user-input').value = "";
+            startSpeech();
         }
 
         function resetVoiceUI() {
@@ -616,6 +666,8 @@
             const v = queue[0];
             $('feedback').classList.add('hidden');
             $('input-container').classList.remove('hidden');
+            dropSpeech();
+            say3();
             $('user-input').value = "";
             $('target-group').innerText = `Group ${v.group}`;
             $('base-verb-en').innerText = v.en;
@@ -627,7 +679,7 @@
             const raw = $('user-input').value.trim();
             if (!raw) return;
             isChecking = true;
-            if (isListening && recognition) recognition.stop();
+            dropSpeech();
 
             const v = queue[0];
             const isVoice = Array.isArray(candidates);
@@ -658,6 +710,7 @@
         }
 
         function nextQuestion() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel(); // 答えの音声が次の聞き取りのじゃまをしないように
             isChecking = false;
             queue.shift();
             doneCount++;
