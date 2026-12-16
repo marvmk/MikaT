@@ -443,8 +443,13 @@
             if (mode === 'voice' || soundOn) speak("お疲れ様でした。練習が終わりました。");
         }
 
+        // スマホは、音を出したあとにマイクが声を拾わなくなることがあるので、音声モードでは答えを読み上げない
+        const TOUCH = navigator.maxTouchPoints > 1;
+        function hush() {
+            if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
+        }
         function speak(text) {
-            if (!('speechSynthesis' in window)) return;
+            if (!('speechSynthesis' in window) || (TOUCH && mode === 'voice')) return;
             window.speechSynthesis.cancel();
             setTimeout(() => {
                 const ut = new SpeechSynthesisUtterance(text);
@@ -561,20 +566,37 @@
             $('listening-status').classList.toggle('hidden', !v);
         }
 
+        let closing = null;  // 終わるのを待っている聞き取り
+        let waiting = 0;
+        let steps = '';      // 調べるための記録（マイク・音・声が入ったか）
+        let misses = 0;
+
         // 聞き取りをやめる。前の聞き取りの結果は、もう使わない
         function dropSpeech() {
+            waiting++;
             const r = recognition;
             recognition = null;
             clearTimeout(silenceTimer);
             clearTimeout(maxTimer);
             setListening(false);
-            if (r) { try { r.abort(); } catch (e) {} }
+            if (r && !r.ended) {
+                closing = r;
+                try { r.stop(); } catch (e) { closing = null; }
+                setTimeout(() => { if (closing === r) { closing = null; try { r.abort(); } catch (e) {} } }, 1200);
+            }
         }
 
         // 毎回あたらしく作る（同じものを使い回すと、2回目から動かないブラウザがあるため）
-        function startSpeech(retry) {
+        function startSpeech(retry, waited = 0) {
             dropSpeech();
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (closing && waited < 1300) {
+                const ticket = ++waiting;
+                setTimeout(() => { if (ticket === waiting && mode === 'voice' && !isChecking) startSpeech(retry, waited + 100); }, 100);
+                return;
+            }
+            hush();
+            // iPhone: マイクを使う状態にしておく（対応している Safari だけ）
+            try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
             say3();
             latestCandidates = [];
             const r = new SpeechRecognition();
@@ -587,6 +609,8 @@
             r.interimResults = true;
             r.maxAlternatives = 10;
 
+            steps = 'v4';
+            ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'nomatch'].forEach(n => r.addEventListener && r.addEventListener(n, () => { if (mine()) steps += ' ' + n; }));
             r.onstart = () => {
                 if (!mine()) return;
                 started = true;
@@ -599,9 +623,13 @@
                 if (!mine() || e.error === 'aborted') return;
                 console.error(e);
                 failed = true;
+                steps += ' ' + e.error;
+                if (e.error === 'no-speech') { noVoice(); return; }
                 say3(...(MESSAGES[e.error] || NOT_WORKING));
             };
             r.onend = () => {
+                r.ended = true;
+                if (closing === r) closing = null;
                 if (!mine()) return;
                 // 始まる前に切れたときは、1回だけ自動でやり直す
                 if (!started && !failed && !retry) { setTimeout(() => { if (mine()) startSpeech(true); }, 300); return; }
@@ -638,8 +666,15 @@
             const heard = latestCandidates;
             dropSpeech();
             if (mode !== 'voice' || isChecking) return;
-            if (heard.length > 0) { say3(); finishVoice(heard); }
-            else if (!failed) say3(...MESSAGES['no-speech']);
+            if (heard.length > 0) { misses = 0; say3(); finishVoice(heard); }
+            else if (!failed) noVoice();
+        }
+
+        function noVoice() {
+            misses++;
+            say3(...MESSAGES['no-speech']);
+            const tip = misses > 1 && TOUCH ? '<br><br><b>うまく いかない ときは、上の 四角を タップして、キーボードの マイクで 答えても いいです。</b><br>If it keeps failing, tap the box above and use the microphone on your keyboard.<br><i>Se non funziona, tocca il riquadro sopra e usa il microfono della tastiera.</i>' : '';
+            $('voice-msg').innerHTML += `${tip}<br><span style="font-size:11px;opacity:.7">${steps}</span>`;
         }
 
         function toggleVoiceInput() {
@@ -699,7 +734,7 @@
         }
 
         function nextQuestion() {
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel(); // 答えの音声が次の聞き取りのじゃまをしないように
+            hush(); // 答えの音声が次の聞き取りのじゃまをしないように
             isChecking = false;
             queue.shift();
             doneCount++;
