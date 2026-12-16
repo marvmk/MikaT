@@ -11,7 +11,7 @@ words:{
 'ほかの ことば':[['🥋','けんどう','kendo','Kendo'],['🏊','すいえい','swimming','nuoto']]
 },
 pats:[
-{h:'〜ように、 〜',x:['{速|はや}く {泳|およ}げる＜ように＞、 {毎日|まいにち} {練習|れんしゅう}して います。','{忘|わす}れない＜ように＞、 メモして ください。'],m:['So that. Use verbs you can’t control directly: potential form, わかります, 見えます, or ない-form.','In modo da. Con verbi che non si controllano direttamente: forma potenziale, わかります, 見えます, o forma in ない.'],pic:'<span>🎯</span><span>🏊</span>'},
+{h:'〜ように、 〜',x:['{速|はや}く {泳|およ}げる＜ように＞、 {毎日|まいにち} {練習|れんしゅう}して います。','{忘|わす}れない＜ように＞、 メモして ください。'],m:['So that. Use verbs you can’t control directly: potential form, わかります, みえます, or ない-form.','In modo da. Con verbi che non si controllano direttamente: forma potenziale, わかります, みえます, o forma in ない.'],pic:'<span>🎯</span><span>🏊</span>'},
 {h:'〜ように なりました',x:['やっと {自転車|じてんしゃ}に {乗|の}れる＜ように なりました＞。'],m:['A change: now you can do what you couldn’t before. The opposite is 〜なく なりました.','Un cambiamento: ora si riesce a fare ciò che prima non si riusciva. Il contrario è 〜なく なりました.'],pic:'<span>🚲</span><span>🎉</span>'},
 {h:'〜ように して います',x:['{毎日|まいにち} {野菜|やさい}を {食|た}べる＜ように して います＞。'],m:['You make an effort to keep a habit.','Ci si sforza di mantenere un’abitudine.'],pic:'<span>🥦</span><span>💪</span>'},
 {h:'〜ように して ください',x:['{時間|じかん}に {遅|おく}れない＜ように して ください＞。'],m:['Please make sure. Use it for habits, not for a request on the spot.','Faccia in modo di. Si usa per abitudini, non per una richiesta immediata.'],pic:'<span>⏰</span><span>🙏</span>'},

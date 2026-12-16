@@ -15,7 +15,7 @@ pats:[
 {h:'じょうけんけい（〜ば）',m:['Group 1: “i” sound → “e” + ば. な-adjectives and nouns: なら.','Gruppo 1: il suono “i” → “e” + ば. Aggettivi in な e nomi: なら.'],tbl:[['','はい','いいえ'],['{行|い}きます','{行|い}＜けば＞','{行|い}か＜なければ＞'],['{食|た}べます','{食|た}べ＜れば＞','{食|た}べ＜なければ＞'],['します','＜すれば＞','し＜なければ＞'],['{安|やす}い ／ いい','{安|やす}＜ければ＞ ／ よ＜ければ＞','{安|やす}く＜なければ＞'],['ひま ／ {雨|あめ}','ひま＜なら＞ ／ {雨|あめ}＜なら＞','ひまじゃ＜なければ＞']]},
 {h:'〜ば、 〜',x:['{春|はる}に なれ＜ば＞、 {桜|さくら}が {咲|さ}きます。','{天気|てんき}が よけれ＜ば＞、 {島|しま}が {見|み}えます。'],m:['The condition needed for the result.','La condizione necessaria per il risultato.'],pic:'<span>🌸</span><span>🌤️</span>'},
 {h:'〜なら、 〜',x:['{温泉|おんせん}に {行|い}きたいんですが…。','{温泉|おんせん}＜なら＞、 {東北|とうほく}が いいですよ。'],m:['If that’s what you’re talking about: take up the topic and give advice.','Se si tratta di questo: si riprende l’argomento e si dà un consiglio.'],pic:'<span>♨️</span><span>👍</span>'},
-{h:'〜ば 〜ほど',x:['ビートルズの {音楽|おんがく}は {聞|き}け＜ば＞ {聞|き}く＜ほど＞ {好|す}きに なります。','{大|おお}きけれ＜ば＞ {大|おお}きい＜ほど＞ いいです。'],m:['The more …, the more …. Repeat the same word. な-adjective: 簡単なら 簡単なほど.','Più …, più …. Si ripete la stessa parola. Aggettivo in な: 簡単なら 簡単なほど.'],pic:'<span>📈</span><span>❤️</span>'},
+{h:'〜ば 〜ほど',x:['ビートルズの {音楽|おんがく}は {聞|き}け＜ば＞ {聞|き}く＜ほど＞ {好|す}きに なります。','{大|おお}きけれ＜ば＞ {大|おお}きい＜ほど＞ いいです。'],m:['The more …, the more …. Repeat the same word. な-adjective: かんたんなら かんたんなほど.','Più …, più …. Si ripete la stessa parola. Aggettivo in な: かんたんなら かんたんなほど.'],pic:'<span>📈</span><span>❤️</span>'},
 {h:'〜ば いいですか',x:['{本|ほん}を {借|か}りたいんですが、 どう すれ＜ば いいですか＞。'],m:['Ask what to do. The same as 〜たら いいですか.','Chiedere che cosa fare. Come 〜たら いいですか.'],pic:'<span>📚</span><span>❓</span>'}
 ],
 pract:{

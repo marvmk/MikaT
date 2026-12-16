@@ -29,7 +29,7 @@ rt{font-size:.5em;font-weight:500}.nofuri rt,.noroma .ro,.noen .en,.noit .it,.qu
 .ask .ja{font-size:clamp(19px,3vw,24px)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .pair button{border-radius:16px;font-weight:700;padding:4px 8px}
-#pk1{background:#ffb05c}#pk2{background:#bfe0f7}.pair [aria-pressed=true]{outline:4px solid var(--k)}
+#pk1{background:#ffb05c}#pk2{background:#bfe0f7}#pk3{background:#c9e7c1}.pair [aria-pressed=true]{outline:4px solid var(--k)}
 
 #bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 #steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-block:8px}
@@ -73,3 +73,4 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;p
 .talk{border-top:2px solid var(--line);padding:18px 0}.talk .ja{font-size:22px;line-height:1.8}.talk .h{margin-top:8px;padding:10px 16px;background:var(--soft);border-radius:16px}
 @media(max-width:600px){.pat{grid-template-columns:minmax(0,1fr)}#steps{display:flex;gap:0}#steps button{flex:1 1 auto;font-size:13px;padding-inline:1px;white-space:nowrap}#steps .ok{margin-left:1px;font-size:11px}td .ja{font-size:17px!important;line-height:1.6!important}.card .pic{font-size:56px}table{font-size:14px}}
 .cell{overflow-wrap:anywhere;word-break:normal!important}.pat em{font-style:normal;color:var(--hot)}.tw{overflow-x:auto;margin-top:10px}td .ro{font-size:13px}.big{justify-content:center;text-align:center}
+.pair:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
