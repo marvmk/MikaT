@@ -619,7 +619,8 @@
             r.onstart = () => {
                 if (!mine()) return;
                 started = true;
-                say3();
+                if (IOS) say3('🎙️ 今、答えを 言って ください！', 'Say your answer now!', 'Di’ la risposta adesso!');
+                else say3();
                 setListening(true);
                 clearTimeout(maxTimer);
                 maxTimer = setTimeout(() => { if (mine()) endSpeech(); }, IOS ? 10000 : 8000);
@@ -685,7 +686,7 @@
                 done = true;
                 setTimeout(() => { $('mic-btn').style.opacity = ''; if (ticket === waiting && mode === 'voice' && !isChecking) next(); }, 400);
             };
-            say3('「どうぞ」の あとに 言って ください。', 'Speak after “dōzo”.', 'Parla dopo “dōzo”.');
+            say3('🔊 スマホが「どうぞ」と 言います。まだ 話さないで ください。', 'Your phone will say “dōzo”. Don’t speak yet.', 'Il telefono dirà “dōzo”. Non parlare ancora.');
             try {
                 const ut = new SpeechSynthesisUtterance('こたえてください。どうぞ。');
                 ut.lang = 'ja-JP';
