@@ -445,6 +445,9 @@
 
         // スマホは、音を出したあとにマイクが声を拾わなくなることがあるので、音声モードでは答えを読み上げない
         const TOUCH = navigator.maxTouchPoints > 1;
+        // iPhone・iPad（Chrome もふくむ）。iOS の不具合（WebKit bug 321436）で、2回目から声が入らなくなる。
+        // さけ方：①聞き取りの前に短い音声を出す ②聞き取りを stop/abort で切らず、自然に終わるのを待つ
+        const IOS = TOUCH && /^Apple/.test(navigator.vendor || '');
         function hush() {
             if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel();
         }
@@ -581,35 +584,37 @@
             setListening(false);
             if (r && !r.ended) {
                 closing = r;
+                if (IOS) return;  // 自然に終わるのを待つ（onend か 20秒で片づく）
                 try { r.stop(); } catch (e) { closing = null; }
                 setTimeout(() => { if (closing === r) { closing = null; try { r.abort(); } catch (e) {} } }, 1200);
             }
         }
 
         // 毎回あたらしく作る（同じものを使い回すと、2回目から動かないブラウザがあるため）
-        function startSpeech(retry, waited = 0) {
+        function startSpeech(retry, waited = 0, cued = false) {
             dropSpeech();
-            if (closing && waited < 1300) {
+            if (closing && waited < (IOS ? 21000 : 1300)) {
+                if (IOS && waited === 300) say3('ちょっと まって ください…', 'One moment…', 'Un momento…');
                 const ticket = ++waiting;
                 setTimeout(() => { if (ticket === waiting && mode === 'voice' && !isChecking) startSpeech(retry, waited + 100); }, 100);
                 return;
             }
             hush();
-            // iPhone: マイクを使う状態にしておく（対応している Safari だけ）
-            try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
             say3();
             latestCandidates = [];
+            if (IOS && !cued) { cue(() => startSpeech(retry, 0, true)); return; }
             const r = new SpeechRecognition();
             const mine = () => recognition === r;
             let failed = false, started = false;
             recognition = r;
             r.lang = 'ja-JP';
             // Safari は語尾を切らないよう連続モード。Android は連続モードだと同じことばが重なるので使わない
-            r.continuous = !/Android/i.test(navigator.userAgent);
+            r.continuous = !IOS && !/Android/i.test(navigator.userAgent);
             r.interimResults = true;
             r.maxAlternatives = 10;
 
-            steps = 'v4';
+            steps = IOS ? 'v5i' : 'v5';
+            if (IOS) setTimeout(() => { if (!r.ended) { try { r.abort(); } catch (e) {} if (closing === r) closing = null; } }, 20000); // どうしても終わらないときだけ
             ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'nomatch'].forEach(n => r.addEventListener && r.addEventListener(n, () => { if (mine()) steps += ' ' + n; }));
             r.onstart = () => {
                 if (!mine()) return;
@@ -617,7 +622,7 @@
                 say3();
                 setListening(true);
                 clearTimeout(maxTimer);
-                maxTimer = setTimeout(() => { if (mine()) endSpeech(); }, 8000);
+                maxTimer = setTimeout(() => { if (mine()) endSpeech(); }, IOS ? 10000 : 8000);
             };
             r.onerror = (e) => {
                 if (!mine() || e.error === 'aborted') return;
@@ -646,7 +651,7 @@
                 $('user-input').value = candidates[0].replace(/[\s　。、？！.?!]/g, "");
                 if (candidates.some(c => isMatch(c, queue[0]))) { endSpeech(); return; }
                 clearTimeout(silenceTimer);
-                silenceTimer = setTimeout(() => { if (mine()) endSpeech(); }, 1500);
+                silenceTimer = setTimeout(() => { if (mine()) endSpeech(); }, IOS ? 2500 : 1500);
             };
             // はじまらないときは、だまって止まらずに知らせる（許可の画面が出ているあいだは待つ）
             maxTimer = setTimeout(() => { if (mine() && !isListening) say3(...WAITING); }, 4000);
@@ -670,16 +675,39 @@
             else if (!failed) noVoice();
         }
 
+        // 聞き取りの前の短い音声。終わって0.4秒たってからマイクを始める
+        function cue(next) {
+            const ticket = ++waiting;
+            let done = false;
+            $('mic-btn').style.opacity = .5;
+            const go = () => {
+                if (done) return;
+                done = true;
+                setTimeout(() => { $('mic-btn').style.opacity = ''; if (ticket === waiting && mode === 'voice' && !isChecking) next(); }, 400);
+            };
+            say3('「どうぞ」の あとに 言って ください。', 'Speak after “dōzo”.', 'Parla dopo “dōzo”.');
+            try {
+                const ut = new SpeechSynthesisUtterance('こたえてください。どうぞ。');
+                ut.lang = 'ja-JP';
+                ut.onend = go; ut.onerror = go;
+                cueVoice = ut; // 途中で消えないように持っておく
+                window.speechSynthesis.speak(ut);
+            } catch (e) { go(); }
+            setTimeout(go, 5000);
+        }
+        let cueVoice = null;
+
         function noVoice() {
             misses++;
             say3(...MESSAGES['no-speech']);
-            const tip = misses > 1 && TOUCH ? '<br><br><b>うまく いかない ときは、上の 四角を タップして、キーボードの マイクで 答えても いいです。</b><br>If it keeps failing, tap the box above and use the microphone on your keyboard.<br><i>Se non funziona, tocca il riquadro sopra e usa il microfono della tastiera.</i>' : '';
+            const tip = IOS ? '<br><br><b>何回も 聞こえない ときは、Safari（Chrome）を 上に スワイプして 完全に とじてから、もう一度 ひらいて ください。上の 四角を タップして、キーボードの マイクで 答えても いいです。</b><br>If it keeps failing, swipe the browser app closed and open it again, or tap the box above and use the microphone on your keyboard.<br><i>Se non funziona, chiudi del tutto il browser e riaprilo, oppure tocca il riquadro sopra e usa il microfono della tastiera.</i>' : misses > 1 && TOUCH ? '<br><br><b>うまく いかない ときは、上の 四角を タップして、キーボードの マイクで 答えても いいです。</b><br>If it keeps failing, tap the box above and use the microphone on your keyboard.<br><i>Se non funziona, tocca il riquadro sopra e usa il microfono della tastiera.</i>' : '';
             $('voice-msg').innerHTML += `${tip}<br><span style="font-size:11px;opacity:.7">${steps}</span>`;
         }
 
         function toggleVoiceInput() {
             if (isChecking) return;
             if (!SpeechRecognition) { say3(...NOT_WORKING); return; }
+            if (IOS && (isListening || $('mic-btn').style.opacity)) return; // 切ると次から聞こえなくなる
             if (isListening) { endSpeech(); return; }
             $('user-input').value = "";
             startSpeech();
