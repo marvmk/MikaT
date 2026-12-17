@@ -18,18 +18,32 @@
         .btn-main { background: #3B82F6; }
         .btn-vocab { background: #F5A623; }
         .btn:hover { opacity: 0.8; }
-        .btn-drill { background: #334155; }
         .btn small { display: block; font-size: 0.7rem; font-weight: normal; opacity: 0.9; margin-top: 2px; }
         .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .back-home { position: fixed; top: 15px; left: 15px; background: white; width: 45px; height: 45px; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.15); text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; z-index: 100; }
+        /* ドリルのカード：全部おなじ形（例 → ボタン） */
+        .kind { align-self: flex-start; font-size: 0.75rem; font-weight: bold; color: #115e59; background: #ccfbf1; border-radius: 99px; padding: 2px 10px; margin-bottom: 6px; line-height: 1.7; }
+        .kind rt { color: #115e59; }
+        .drill .lesson-num { font-size: 1.05rem; line-height: 1.4; }
+        .drill .lesson-num small { display: block; font-size: 0.78rem; font-weight: normal; color: #64748b; }
+        .eg { margin: 0 0 12px; flex: 1; font-size: 0.95rem; line-height: 1.55; color: #334155; }
+        .eg small { display: block; font-size: 0.78rem; color: #64748b; margin-top: 3px; }
+        .eg span { white-space: nowrap; }
+        .drill rt { font-size: 0.55rem; font-weight: normal; }
+        .btn-practice { background: #0f766e; }
     </style>
 </head>
 <body>
 <a href="index.html" class="back-home">🏠</a>
 <header><h1>🔮 MikaT 初級 II</h1><p>Lesson 26 - 50</p></header>
 <div class="container">
-    <div class="section-title">🏆 Special Drills</div>
-    <div class="card"><div class="lesson-num">自動詞・他動詞 (Transitive / Intransitive)</div><div class="btn-group"><a href="./transitive_intransitive/" class="btn btn-drill">⚔️ START<small>あきます / あけます 40問</small></a></div></div>
+    <div class="section-title">✏️ Drills <span style="font-weight:normal;font-size:.85em">かたちと ことばの れんしゅう</span></div>
+    <div class="card drill">
+        <span class="kind">Verbs <ruby>動詞<rt>どうし</rt></ruby></span>
+        <div class="lesson-num">Intransitive / Transitive Verbs<small>じどうし・たどうし</small></div>
+        <p class="eg"><span>ドアが あきます</span> <span>↔ ドアを あけます</span><small>❓ Quiz クイズ ・ 40 questions 40もん</small></p>
+        <div class="btn-group"><a href="./transitive_intransitive/" class="btn btn-practice" aria-label="れんしゅう Practice: Intransitive / Transitive verbs">✏️ れんしゅう<small>PRACTICE</small></a></div>
+    </div>
 
     <div class="section-title">📘 Lessons 26 - 35</div>
     <div class="card"><div class="lesson-num">Lesson 26</div><div class="btn-group"><a href="./Lesson26/" class="btn btn-main">📘 レッスン<small>LESSON</small></a><a href="./Lesson26/vocabulary/" class="btn btn-vocab">📖 ことば<small>VOCAB</small></a></div></div>

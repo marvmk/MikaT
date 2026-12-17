@@ -49,14 +49,6 @@
         
         .btn-main { background: #4A90E2; }
         .btn-vocab { background: #F5A623; }
-        .btn-master { background: #10b981; flex: 1; padding: 15px 5px; }
-        .btn-master-plain { background: #312e81; flex: 1; padding: 15px 5px; }
-        .btn-conjugation { background: #E91E63; flex: 1; padding: 15px 5px; }
-        .btn-conjugation-alt { background: #9C27B0; flex: 1; padding: 15px 5px; }
-        .btn-hantai { background: #2D6BB0; flex: 1; padding: 15px 5px; }
-        .btn-negative { background: #E0533F; flex: 1; padding: 15px 5px; }
-        .btn-kimochi { background: #C2487A; flex: 1; padding: 15px 5px; }
-        .btn-adj-master { background: #8C6CC6; flex: 1; padding: 15px 5px; }
 
         .btn:hover { opacity: 0.8; }
         .btn small { font-size: 0.7rem; font-weight: normal; margin-top: 2px; }
@@ -81,6 +73,16 @@
         @media (max-width: 600px) {
             .container { grid-template-columns: 1fr; }
         }
+        /* ドリルのカード：全部おなじ形（例 → ボタン） */
+        .kind { align-self: flex-start; font-size: 0.75rem; font-weight: bold; color: #115e59; background: #ccfbf1; border-radius: 99px; padding: 2px 10px; margin-bottom: 6px; line-height: 1.7; }
+        .kind rt { color: #115e59; }
+        .drill .lesson-num { font-size: 1.05rem; line-height: 1.4; }
+        .drill .lesson-num small { display: block; font-size: 0.78rem; font-weight: normal; color: #64748b; }
+        .eg { margin: 0 0 12px; flex: 1; font-size: 0.95rem; line-height: 1.55; color: #334155; }
+        .eg small { display: block; font-size: 0.78rem; color: #64748b; margin-top: 3px; }
+        .eg span { white-space: nowrap; }
+        .drill rt { font-size: 0.55rem; font-weight: normal; }
+        .btn-practice { background: #0f766e; }
     </style>
 </head>
 <body>
@@ -94,62 +96,62 @@
 
 <div class="container">
     <!-- MASTER & SPECIAL SECTION -->
-    <div class="section-title">🏆 Special Master Drills</div>
-    
-    <div class="card">
-        <div class="lesson-num">丁寧体マスター (Polite)</div>
-        <div class="btn-group">
-            <a href="polite-master/" class="btn btn-master">👑 MASTER<small>L1-L25 丁寧体</small></a>
-        </div>
+    <div class="section-title">✏️ Drills <span style="font-weight:normal;font-size:.85em">かたちと ことばの れんしゅう</span></div>
+
+    <div class="card drill">
+        <span class="kind">Verbs &amp; Adjectives <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby></span>
+        <div class="lesson-num">Polite Form<small><ruby>丁寧体<rt>ていねいたい</rt></ruby>（L1–25）</small></div>
+        <p class="eg"><span>たべます</span> <span>→ たべません</span> <span>→ たべました</span><small>🃏 Cards カード</small></p>
+        <div class="btn-group"><a href="polite-master/" class="btn btn-practice" aria-label="れんしゅう Practice: Polite form (L1–25)">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">普通体マスター (Plain)</div>
-        <div class="btn-group">
-            <a href="plain-master/" class="btn btn-master-plain">👑 MASTER<small>L1-L25 普通体</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Verbs &amp; Adjectives <ruby>動詞<rt>どうし</rt></ruby>・<ruby>形容詞<rt>けいようし</rt></ruby></span>
+        <div class="lesson-num">Plain Form<small><ruby>普通体<rt>ふつうたい</rt></ruby>（L1–25）</small></div>
+        <p class="eg"><span>たべる</span> <span>→ たべない</span> <span>→ たべた</span><small>🃏 Cards カード</small></p>
+        <div class="btn-group"><a href="plain-master/" class="btn btn-practice" aria-label="れんしゅう Practice: Plain form (L1–25)">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">て形 (Te-form)</div>
-        <div class="btn-group">
-            <a href="te-form/conjugation/" class="btn btn-conjugation">⚔️ START<small>て形 活用練習</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Verbs <ruby>動詞<rt>どうし</rt></ruby></span>
+        <div class="lesson-num">Te-form<small>て<ruby>形<rt>けい</rt></ruby></small></div>
+        <p class="eg"><span>いく</span> <span>→ いって</span><small>🃏 Cards カード ・ 🎙️ Voice こえ</small></p>
+        <div class="btn-group"><a href="te-form/conjugation/" class="btn btn-practice" aria-label="れんしゅう Practice: Te-form">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">ない形 (Nai-form)</div>
-        <div class="btn-group">
-            <a href="nai-form/conjugation/" class="btn btn-conjugation-alt">⚔️ START<small>ない形 活用練習</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Verbs <ruby>動詞<rt>どうし</rt></ruby></span>
+        <div class="lesson-num">Nai-form<small>ない<ruby>形<rt>けい</rt></ruby></small></div>
+        <p class="eg"><span>いく</span> <span>→ いかない</span><small>🃏 Cards カード ・ 🎙️ Voice こえ</small></p>
+        <div class="btn-group"><a href="nai-form/conjugation/" class="btn btn-practice" aria-label="れんしゅう Practice: Nai-form">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">形容詞 4マス活用 (4-Grid)</div>
-        <div class="btn-group">
-            <a href="adj-master/" class="btn btn-adj-master">⚔️ START<small>形容詞 4マス活用練習</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Adjectives <ruby>形容詞<rt>けいようし</rt></ruby></span>
+        <div class="lesson-num">Four Forms (Casual)<small>4つの かたち</small></div>
+        <p class="eg"><span>あつい</span> <span>→ あつくない</span> <span>→ あつかった</span> <span>→ あつくなかった</span><small>🖼️ Picture Cards えカード</small></p>
+        <div class="btn-group"><a href="adj-master/" class="btn btn-practice" aria-label="れんしゅう Practice: Four forms, casual">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">はんたいことば (Opposites)</div>
-        <div class="btn-group">
-            <a href="hantai/" class="btn btn-hantai">⚔️ START<small>対義語・活用練習</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Adjectives <ruby>形容詞<rt>けいようし</rt></ruby></span>
+        <div class="lesson-num">Opposites<small>はんたいことば</small></div>
+        <p class="eg"><span>おおきい</span> <span>↔ ちいさい</span><small>🖼️ Picture Cards えカード</small></p>
+        <div class="btn-group"><a href="hantai/" class="btn btn-practice" aria-label="れんしゅう Practice: Opposites">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">Negative Cards (否定形)</div>
-        <div class="btn-group">
-            <a href="negative/" class="btn btn-negative">⚔️ START<small>否定形 活用練習</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Adjectives <ruby>形容詞<rt>けいようし</rt></ruby></span>
+        <div class="lesson-num">Negative Form<small><ruby>否定形<rt>ひていけい</rt></ruby></small></div>
+        <p class="eg"><span>おおきい</span> <span>→ おおきくない</span><small>🖼️ Picture Cards えカード</small></p>
+        <div class="btn-group"><a href="negative/" class="btn btn-practice" aria-label="れんしゅう Practice: Negative form">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
-    <div class="card">
-        <div class="lesson-num">気もちのことば (Feelings)</div>
-        <div class="btn-group">
-            <a href="kimochi/" class="btn btn-kimochi">⚔️ START<small>イラストとクイズ</small></a>
-        </div>
+    <div class="card drill">
+        <span class="kind">Words ことば</span>
+        <div class="lesson-num">Feelings<small>きもちの ことば</small></div>
+        <p class="eg">😊 うれしい ・ 😠 おこる ・ 😢 なく<small>🖼️ Cards えカード ・ ❓ Quiz クイズ</small></p>
+        <div class="btn-group"><a href="kimochi/" class="btn btn-practice" aria-label="れんしゅう Practice: Feelings">✏️ れんしゅう<small>PRACTICE</small></a></div>
     </div>
 
     <!-- LESSONS SECTION -->
