@@ -1,77 +1,86 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MikaT 日本語練習ポータル</title>
-    <style>
-        body { 
-            font-family: 'Helvetica Neue', Arial, sans-serif; 
-            background: #f0f4f8; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            min-height: 100vh; 
-            margin: 0; 
-        }
-        .welcome-card { 
-            background: white; 
-            padding: 40px; 
-            border-radius: 20px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
-            text-align: center; 
-            max-width: 500px; 
-            width: 90%; 
-        }
-        h1 { color: #2D3748; margin-bottom: 10px; font-size: 1.8rem; }
-        p { color: #666; margin-bottom: 30px; font-weight: bold; }
-        .choice-btn { 
-            display: block; 
-            text-decoration: none; 
-            padding: 25px; 
-            margin: 15px 0; 
-            border-radius: 15px; 
-            font-weight: bold; 
-            color: white; 
-            transition: 0.3s; 
-            font-size: 1.3rem; 
-        }
-        /* 初級I：赤色 */
-        .btn-red { background: #EF4444; }
-        /* 初級II：青色 */
-        .btn-blue { background: #3B82F6; }
-        
-        .choice-btn:hover { 
-            transform: translateY(-5px); 
-            opacity: 0.9; 
-        }
-        .choice-btn small { 
-            display: block; 
-            font-size: 0.8rem; 
-            margin-top: 5px; 
-            opacity: 0.8; 
-            font-weight: normal;
-        }
-        .btn-red:hover { box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
-        .btn-blue:hover { box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MikaT 日本語練習ポータル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* 入り口のページ：駅のホームと駅名の看板。絵は img/entrance-1.webp と entrance-2.webp（4:3、人は左がわ） */
+:root{--navy:#22344f;--red:#c6453c;--blue:#35689f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--navy);background:var(--navy);font:500 17px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+header{color:#fff;padding:clamp(14px,2.4vh,24px) 20px;text-align:center}
+h1{margin:0;font-size:clamp(25px,3.4vw,38px);font-weight:900;line-height:1.25}
+h1 span{display:block;font-size:.52em;font-weight:500}
+header p{margin:6px 0 0;font-size:clamp(17px,1.7vw,21px);font-weight:700;line-height:1.4}
+header p span{display:block;font-weight:500;font-size:.86em}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(420px,1fr) auto}
+.go{position:relative;overflow:hidden;container-type:size;color:inherit;text-decoration:none;background:#bfe1ee}
+#b1{grid-area:1/1}#b2{grid-area:1/2;background:#f6c9a0}
+/* 絵は左下にそろえて、はみ出す分は上と右を切る。看板とふきだしの位置は絵の大きさに合わせる */
+.stage{--w:max(100cqw,133.34cqh);position:absolute;left:0;bottom:0;width:var(--w);aspect-ratio:4/3}
+.stage img{display:block;width:100%;height:100%}
+.say{position:absolute;left:calc(var(--w)*.235);bottom:71.5%;transform:translateX(-50%);background:#fff;border-radius:18px;padding:8px 16px;font-weight:700;font-size:clamp(16px,1.4vw,20px);line-height:1.4;text-align:center;white-space:nowrap}
+.say::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:solid transparent;border-width:10px 9px 0;border-top-color:#fff}
+.post{container-type:inline-size;position:absolute;left:calc(var(--w)*.48);width:min(calc(100cqw - var(--w)*.48 - 16px),400px);bottom:14%;padding-bottom:clamp(40px,24cqh,170px)}
+/* 富士山が見えるように、2枚目の看板は低くする */
+#b2 .post{left:calc(var(--w)*.495);width:min(calc(100cqw - var(--w)*.495 - 16px),400px);bottom:7%;padding-bottom:22px}#b2 .say{left:calc(var(--w)*.215);bottom:74.5%}
+.post::before,.post::after{content:"";position:absolute;top:40px;bottom:0;width:11px;background:#5d6675}
+.post::before{left:14%}.post::after{right:14%}
+.sign{position:relative;z-index:1;display:block;background:#fff;border:4px solid var(--navy);border-radius:8px;padding-top:10px;text-align:center;transition:transform .18s}
+.name{display:block;font-size:min(16cqw,56px);font-weight:900;line-height:1.2;white-space:nowrap}
+.kana{display:block;font-weight:700;font-size:clamp(14px,1.3vw,18px)}
+.band{display:block;height:18px;margin-top:8px;background:var(--c);position:relative}
+#b1{--c:var(--red)}#b2{--c:var(--blue)}
+.arrow{position:absolute;right:0;top:-7px;border:solid transparent;border-width:16px 0 16px 24px;border-left-color:var(--c)}
+.ends{display:flex;justify-content:space-between;padding:8px 14px 10px;text-align:left;font-size:clamp(12px,4.6cqw,15px);line-height:1.35}
+.ends b{display:block;font-size:clamp(13px,6cqw,19px);white-space:nowrap}.ends .r{text-align:right}
+.go:hover .sign{transform:translateY(-6px)}
+.go:focus-visible{outline:none}.go:focus-visible .sign{outline:5px solid #2b6cff;outline-offset:4px}
+.rail{grid-area:2/1/3/-1;position:relative;height:80px;background:linear-gradient(#aab0bb 0 5px,transparent 5px) 0 60px/100% 20px no-repeat,repeating-linear-gradient(90deg,#5c4a40 0 14px,transparent 14px 40px) 0 65px/100% 9px no-repeat,#8b8580;overflow:hidden}
+.train{position:absolute;bottom:15px;left:25%;width:min(290px,62vw);transform:translateX(-50%);transition:left .9s cubic-bezier(.4,0,.2,1)}
+main:has(#b2:hover) .train,main:has(#b2:focus-visible) .train{left:75%}
+@media (max-width:1080px){
+ header{padding:10px 16px 11px}header p{margin-top:3px}
+ main{grid-template-columns:1fr;grid-template-rows:minmax(max(264px,66vw),1fr) auto minmax(max(264px,66vw),1fr)}
+ #b2{grid-area:3/1}.rail{height:50px;background-size:100% 20px,100% 9px;background-position:0 35px,0 40px}.train{bottom:11px;width:176px;left:30%}
+ main:has(#b2:hover) .train,main:has(#b2:focus-visible) .train{left:70%}
+}
+@media (max-width:560px){
+ .say{padding:5px 12px;font-size:15px;line-height:1.35}
+ .post{bottom:12%;width:calc(100cqw - var(--w)*.48 - 8px);padding-bottom:34px}#b2 .post{bottom:0;width:calc(100cqw - var(--w)*.495 - 8px);padding-bottom:8px}#b2 .name{line-height:1.1}#b2 .ends{padding-block:4px 5px}.sign{padding-top:6px}.ends{padding:6px 8px 7px}.band{height:15px;margin-top:5px}.arrow{top:-6px;border-width:13.5px 0 13.5px 20px}
+}
+@media (max-width:350px){.ends{padding-inline:6px;font-size:11px}.ends b{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-
-<div class="welcome-card">
-    <h1>MikaT Online Practice</h1>
-    <p>どのコースを勉強しますか？<br>Which book are you studying?</p>
-    
-    <a href="shokyu1.html" class="choice-btn btn-red">
-        📘 初級 I
-        <small>Lesson 1 - Lesson 25</small>
-    </a>
-    
-    <a href="shokyu2.html" class="choice-btn btn-blue">
-        🔮 初級 II
-        <small>Lesson 26 - Lesson 50</small>
-    </a>
-</div>
-
+<header>
+  <h1>MikaT Online Practice<span>日本語れんしゅう</span></h1>
+  <p>Which book are you studying?<span>どのコースを 勉強しますか？</span></p>
+</header>
+<main>
+  <a class="go" id="b1" href="shokyu1.html" aria-label="Beginner 1, Lessons 1 to 25. 初級Ⅰ 第1課〜第25課">
+    <span class="stage"><img src="img/entrance-1.webp" alt="" width="1152" height="864"><span class="say">がんばろう！</span>
+    <span class="post"><span class="sign">
+      <span class="name">Beginner 1</span>
+      <span class="kana">初級Ⅰ</span>
+      <span class="band"><span class="arrow"></span></span>
+      <span class="ends"><span><b>Lesson 1</b>第1課</span><span class="r"><b>Lesson 25</b>第25課</span></span>
+    </span></span></span>
+  </a>
+  <div class="rail" aria-hidden="true"><svg class="train" viewBox="0 0 300 62"><path d="M8 6h270q16 0 18 24l2 20H2V12q0-6 6-6z" fill="#f7f3ea"/><path d="M2 36h295l1 14H2z" fill="#2a7568"/><path d="M18 14h34v18H18zM64 14h34v18H64zM156 14h34v18h-34zM202 14h34v18h-34z" fill="#2f4361"/><path d="M256 14h22q8 0 10 18h-32z" fill="#a9d3e2"/><path d="M112 12h30v38h-30z" fill="#ddd8cc"/><path d="M127 12v38" stroke="#938d80" stroke-width="2"/><g fill="#2f3644"><circle cx="40" cy="53" r="8"/><circle cx="66" cy="53" r="8"/><circle cx="222" cy="53" r="8"/><circle cx="248" cy="53" r="8"/></g></svg></div>
+  <a class="go" id="b2" href="shokyu2.html" aria-label="Beginner 2, Lessons 26 to 50. 初級Ⅱ 第26課〜第50課">
+    <span class="stage"><img src="img/entrance-2.webp" alt="" width="1152" height="864"><span class="say">ドキドキ💕</span>
+    <span class="post"><span class="sign">
+      <span class="name">Beginner 2</span>
+      <span class="kana">初級Ⅱ</span>
+      <span class="band"><span class="arrow"></span></span>
+      <span class="ends"><span><b>Lesson 26</b>第26課</span><span class="r"><b>Lesson 50</b>第50課</span></span>
+    </span></span></span>
+  </a>
+</main>
 </body>
 </html>
